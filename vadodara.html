@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vadodara | HiddenHive</title>
+  <meta name="description" content="Explore Vadodara through royal palaces, heritage landmarks, hidden gems, local food markets, and a practical city visit guide.">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --sand: #f5ede0;
+      --warm: #e8d5b7;
+      --terracotta: #c0622f;
+      --terracotta-dark: #9b4a1f;
+      --forest: #2d5016;
+      --gold: #b8860b;
+      --ink: #1a1208;
+      --muted: #6b5a3e;
+      --white: #fdfaf5;
+      --card-bg: #fffdf8;
+      --shadow: 0 4px 24px rgba(26,18,8,0.10);
+      --shadow-lg: 0 12px 48px rgba(26,18,8,0.18);
+      --radius: 12px;
+    }
+
+    body {
+      font-family: 'Manrope', sans-serif;
+      background: var(--sand);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    /* ── HEADER ── */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem;
+      height: 60px;
+      background: rgba(245,237,224,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--warm);
+    }
+    .brand { font-family: 'Great Vibes', cursive; font-size: 1.8rem; color: var(--terracotta); text-decoration: none; }
+    .site-nav a { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.05em; color: var(--muted); text-decoration: none; margin-left: 1.5rem; text-transform: uppercase; transition: color 0.2s; }
+    .site-nav a:hover { color: var(--terracotta); }
+
+    /* ── HERO ── */
+    .city-hero { padding: 2rem; }
+    .city-hero-card {
+      position: relative; border-radius: 20px; overflow: hidden;
+      height: 420px;
+      background: linear-gradient(135deg, #1a1a2e 0%, #3a2a4a 40%, #6a4a7a 100%);
+      display: flex; align-items: flex-end;
+    }
+    .city-hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(26,18,8,0.75) 0%, transparent 60%);
+    }
+    .city-hero-copy { position: relative; z-index: 1; padding: 2.5rem; color: var(--white); }
+    .city-hero-copy h1 { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; font-weight: 700; line-height: 1; margin: 0.3rem 0 0.8rem; }
+    .city-hero-copy p { font-size: 0.95rem; max-width: 520px; opacity: 0.88; }
+    .city-page-kicker { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #f4b97a; }
+
+    /* ── SECTIONS ── */
+    .section-shell { max-width: 1100px; margin: 0 auto; padding: 0 2rem 3rem; }
+    .city-page-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; margin-bottom: 2rem; }
+    .city-page-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 0.4rem; }
+    .city-page-intro h2, .city-page-heading h2 { font-family: 'Cormorant Garamond', serif; font-size: 2.1rem; font-weight: 700; color: var(--ink); line-height: 1.15; }
+    .city-page-intro > p { font-size: 0.95rem; color: var(--muted); padding-top: 1.8rem; }
+    .city-page-heading { margin-bottom: 1.5rem; }
+
+    /* ── GRIDS ── */
+    .city-page-grid { display: grid; gap: 1.2rem; }
+    .city-page-grid-three { grid-template-columns: repeat(3, 1fr); }
+    .city-page-grid-two { grid-template-columns: 1fr 1fr; }
+
+    /* ── CARDS (clickable) ── */
+    .city-page-card {
+      background: var(--card-bg);
+      border: 1px solid var(--warm);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.5rem;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .city-page-card::after {
+      content: '→';
+      position: absolute; right: 1.2rem; bottom: 1rem;
+      font-size: 1rem; color: var(--terracotta); opacity: 0;
+      transition: opacity 0.2s, right 0.2s;
+    }
+    .city-page-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: var(--terracotta); }
+    .city-page-card:hover::after { opacity: 1; right: 1rem; }
+    .city-page-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--ink); }
+    .city-page-card p { font-size: 0.875rem; color: var(--muted); line-height: 1.6; }
+
+    /* Card image */
+    .city-page-card .card-image {
+      width: 100%; height: 160px; overflow: hidden;
+      border-radius: 8px; margin-bottom: 1rem;
+    }
+    .city-page-card .card-image img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.4s;
+    }
+    .city-page-card:hover .card-image img { transform: scale(1.05); }
+
+    /* Feature card */
+    .city-page-feature {
+      background: linear-gradient(135deg, #1a1a2e, #3a2a4a);
+      border-radius: var(--radius);
+      min-height: 280px;
+      display: flex; align-items: flex-end;
+      position: relative; overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .city-page-feature:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+    .city-page-feature-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(26,18,8,0.8) 0%, transparent 55%); }
+    .city-page-feature-copy { position: relative; z-index: 1; padding: 1.8rem; color: var(--white); }
+    .city-page-feature-copy h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .city-page-feature-copy p { font-size: 0.85rem; opacity: 0.88; }
+
+    .city-page-list { display: flex; flex-direction: column; gap: 1rem; }
+
+    /* ── FOOTER ── */
+    .site-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 2rem;
+      border-top: 1px solid var(--warm);
+      font-size: 0.85rem; color: var(--muted);
+    }
+    .footer-links a { color: var(--muted); text-decoration: none; margin-left: 1.2rem; }
+    .footer-links a:hover { color: var(--terracotta); }
+
+    /* ══════════════════════════════════════
+       MODAL SYSTEM
+    ══════════════════════════════════════ */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 1000;
+      background: rgba(26,18,8,0.65);
+      backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 1.5rem;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .modal-backdrop.active { opacity: 1; pointer-events: all; }
+
+    .modal {
+      background: var(--white);
+      border-radius: 20px;
+      width: 100%; max-width: 820px;
+      max-height: 90vh;
+      overflow-y: auto;
+      transform: translateY(28px) scale(0.97);
+      transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+      box-shadow: var(--shadow-lg);
+    }
+    .modal-backdrop.active .modal { transform: translateY(0) scale(1); }
+
+    .modal-close {
+      position: absolute; top: 1.1rem; right: 1.2rem;
+      background: rgba(26,18,8,0.12); border: none; border-radius: 50%;
+      width: 36px; height: 36px; cursor: pointer;
+      font-size: 1.1rem; color: var(--ink);
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+      z-index: 10;
+    }
+    .modal-close:hover { background: rgba(26,18,8,0.2); }
+
+    .modal-inner { position: relative; }
+
+    /* Photo strip */
+    .modal-photos {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      grid-template-rows: 180px 180px;
+      gap: 4px;
+      border-radius: 20px 20px 0 0;
+      overflow: hidden;
+    }
+    .modal-photo { overflow: hidden; background: #c0a882; position: relative; }
+    .modal-photo:first-child { grid-row: 1 / 3; }
+    .modal-photo img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.4s;
+    }
+    .modal-photo:hover img { transform: scale(1.04); }
+    .modal-photo-placeholder {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.5rem; opacity: 0.3;
+    }
+
+    /* Modal body */
+    .modal-body { padding: 1.8rem 2rem 2rem; }
+
+    .modal-badge {
+      display: inline-block;
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--terracotta);
+      background: rgba(192,98,47,0.1);
+      border-radius: 20px; padding: 0.25rem 0.75rem;
+      margin-bottom: 0.7rem;
+    }
+    .modal-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; font-weight: 700;
+      color: var(--ink); margin-bottom: 0.6rem; line-height: 1.15;
+    }
+    .modal-meta {
+      display: flex; flex-wrap: wrap; gap: 0.8rem;
+      margin-bottom: 1rem; font-size: 0.8rem; color: var(--muted);
+    }
+    .modal-meta span { display: flex; align-items: center; gap: 0.3rem; }
+    .modal-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.5rem; }
+
+    /* Tips strip */
+    .modal-tips { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 1.2rem; }
+    .modal-tip {
+      background: var(--sand); border-radius: 8px; padding: 0.6rem 0.9rem;
+      font-size: 0.78rem; color: var(--muted); flex: 1; min-width: 140px;
+    }
+    .modal-tip strong { display: block; color: var(--ink); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.2rem; }
+
+    /* Scrollbar */
+    .modal::-webkit-scrollbar { width: 5px; }
+    .modal::-webkit-scrollbar-track { background: transparent; }
+    .modal::-webkit-scrollbar-thumb { background: var(--warm); border-radius: 99px; }
+
+    @media (max-width: 700px) {
+      .city-page-grid-three { grid-template-columns: 1fr; }
+      .city-page-grid-two { grid-template-columns: 1fr; }
+      .city-page-intro { grid-template-columns: 1fr; }
+      .modal-photos { grid-template-columns: 1fr; grid-template-rows: 200px 120px 120px; }
+      .modal-photo:first-child { grid-row: 1 / 2; }
+      .modal-body { padding: 1.2rem; }
+      .modal-title { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body class="city-page">
+
+  <header class="site-header">
+    <a class="brand" href="index.html#home">HiddenHive</a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="index.html#destinations">Destinations</a>
+      <a href="index.html#cities">Cities</a>
+      <a href="index.html#explore">Explore</a>
+      <a href="index.html#hidden-gems">Hidden Gems</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="city-hero section-shell">
+      <div class="city-hero-card" style="background-image: url('assets/images/destinations/vadodara/vd1.jpg'); background-size: cover; background-position: center;">
+        <div class="city-hero-overlay"></div>
+        <div class="city-hero-copy">
+          <p class="city-page-kicker">City Guide</p>
+          <h1>Vadodara</h1>
+          <p>Discover royal palaces, Gaekwad-era landmarks, mural-covered havelis, and a night food culture that makes Baroda feel like a city with many layers still left to explore.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY VISIT -->
+    <section class="city-page-section section-shell">
+      <div class="city-page-intro">
+        <div>
+          <p class="city-page-label">Why Visit</p>
+          <h2>Why Vadodara stands out</h2>
+        </div>
+        <p>Vadodara blends royal Gaekwad heritage, grand palaces, a thriving arts scene, and a lively street food culture. It works well for travelers who want palatial grandeur, old-city character, and a city that feels genuinely cultural rather than just touristy.</p>
+      </div>
+
+      <div class="city-page-grid city-page-grid-three">
+        <article class="city-page-card" data-place="royal-heritage">
+          <div class="card-image">
+            <img src="assets/images/destinations/vadodara/rh1.jpg" alt="Royal Heritage Vadodara">
+          </div>
+          <h3>Royal Heritage</h3>
+          <p>Laxmi Vilas Palace, Kirti Mandir, and the Maharaja Fatehsinh Museum reflect the architectural ambition and cultural vision of the Gaekwad dynasty.</p>
+        </article>
+        <article class="city-page-card" data-place="food-markets">
+          <div class="card-image">
+            <img src="assets/images/destinations/vadodara/fm1.webp" alt="Food and Markets Vadodara">
+          </div>
+          <h3>Food And Markets</h3>
+          <p>Ratri Bazar's late-night energy, Mangal Bazar's street shopping, and local specialties like Matka Biryani give the city real food personality.</p>
+        </article>
+        <article class="city-page-card" data-place="arts-culture">
+          <div class="card-image">
+            <img src="assets/images/destinations/vadodara/ac1.webp" alt="Arts and Culture Vadodara">
+          </div>
+          <h3>Arts And Culture</h3>
+          <p>Home to the Maharaja Sayajirao University and a strong fine arts tradition, Vadodara has a creative energy that shows in its galleries and public spaces.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- TOP ATTRACTIONS -->
+    <section class="city-page-section section-shell">
+      <div class="city-page-heading">
+        <p class="city-page-label">Top Attractions</p>
+        <h2>Famous places to start with</h2>
+      </div>
+
+      <div class="city-page-grid city-page-grid-two">
+        <article class="city-page-feature" data-place="laxmi-vilas"
+          style="background-image: url('assets/images/destinations/vadodara/lv1.jpg'); background-size: cover; background-position: center;">
+          <div class="city-page-feature-overlay"></div>
+          <div class="city-page-feature-copy">
+            <h3>Laxmi Vilas Palace</h3>
+            <p>Four times the size of Buckingham Palace — the grandest royal residence in India still open for guided visits.</p>
+          </div>
+        </article>
+        <div class="city-page-list">
+          <article class="city-page-card" data-place="fatehsinh-museum">
+            <h3>Maharaja Fatehsinh Museum</h3>
+            <p>Raja Ravi Varma paintings, European masters, sculptures, and an extensive royal collection inside the Laxmi Vilas complex.</p>
+          </article>
+          <article class="city-page-card" data-place="sayaji-baug">
+            <h3>Sayaji Baug Zoo &amp; Gardens</h3>
+            <p>A beloved city institution since 1879 — the zoo sits within the sprawling Kamati Baug park, a full half-day destination.</p>
+          </article>
+          <article class="city-page-card" data-place="kirti-stambh">
+            <h3>Kirti Stambh</h3>
+            <p>A 35-metre pink Songadh stone tower built in 1935 to mark Maharaja Sayajirao's 60-year reign — open 24 hours.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HIDDEN GEMS -->
+    <section class="city-page-section section-shell">
+      <div class="city-page-heading">
+        <p class="city-page-label">Hidden Gems Nearby</p>
+        <h2>Underrated experiences around Vadodara</h2>
+      </div>
+
+      <div class="city-page-grid city-page-grid-three">
+        <article class="city-page-card" data-place="tambekar-wada">
+          <h3>Tambekar Wada</h3>
+          <p>A 19th-century haveli in the old city with floor-to-ceiling tempera murals depicting the Ramayana, Mahabharata, and Krishna's life. Free entry, rarely visited.</p>
+        </article>
+        <article class="city-page-card" data-place="kirti-mandir">
+          <h3>Kirti Mandir</h3>
+          <p>A royal cenotaph for the Gaekwad dynasty beside the Vishwamitri River — magnificent at night, almost always quiet, and deeply atmospheric.</p>
+        </article>
+        <article class="city-page-card" data-place="ratri-bazar">
+          <h3>Ratri Bazar After Dark</h3>
+          <p>A bustling night food market running 6 PM to 4 AM, famous for Veg Matka Biryani cooked in earthen pots — Vadodara's most energetic after-hours experience.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- BEST EXPERIENCES -->
+    <section class="city-page-section section-shell">
+      <div class="city-page-heading">
+        <p class="city-page-label">Best Experiences</p>
+        <h2>How to enjoy Vadodara better</h2>
+      </div>
+
+      <div class="city-page-grid city-page-grid-two">
+        <article class="city-page-card" data-place="laxmi-vilas">
+          <h3>Palace Morning</h3>
+          <p>Start early at Laxmi Vilas Palace on a Tuesday through Sunday — book tickets online to avoid queues and allow two to three hours for the palace and museum together.</p>
+        </article>
+        <article class="city-page-card" data-place="tambekar-wada">
+          <h3>Old City Afternoon</h3>
+          <p>Move through Tambekar Wada, Kirti Mandir, and the lanes of Mandvi for a side of Vadodara that feels more personal and less visited than the palace belt.</p>
+        </article>
+        <article class="city-page-card" data-place="ratri-bazar">
+          <h3>Night Food Trail</h3>
+          <p>Head to Ratri Bazar at Karelibaug after 7 PM for Matka Biryani, street snacks, and the kind of local evening energy that only comes out after dark.</p>
+        </article>
+        <article class="city-page-card" data-place="food-markets">
+          <h3>Mangal Bazar Shopping</h3>
+          <p>Dive into the inner lanes of Mangal Bazar for clothes, bangles, sarees, and street food at local prices — best on weekday mornings.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- PLAN YOUR VISIT -->
+    <section class="city-page-section section-shell">
+      <div class="city-page-heading">
+        <p class="city-page-label">Plan Your Visit</p>
+        <h2>Quick planning notes</h2>
+      </div>
+
+      <div class="city-page-grid city-page-grid-three">
+        <article class="city-page-card">
+          <h3>Best Time</h3>
+          <p>October to February offers the most comfortable weather for walking the old city lanes and palace grounds. Avoid midday heat in summer months.</p>
+        </article>
+        <article class="city-page-card">
+          <h3>How To Reach</h3>
+          <p>Vadodara has its own airport, a major railway junction on the Mumbai–Delhi line, and is well connected by road — one of Gujarat's most accessible cities.</p>
+        </article>
+        <article class="city-page-card">
+          <h3>Trip Duration</h3>
+          <p>Keep 1 to 2 full days for the city. Add half a day for nearby Champaner-Pavagadh, a UNESCO World Heritage Site about 45 km away.</p>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <strong>HiddenHive</strong>
+      <p>Built to help travelers discover both the famous and the forgotten corners of Gujarat.</p>
+    </div>
+    <div class="footer-links">
+      <a href="index.html#home">Home</a>
+      <a href="index.html#cities">Cities</a>
+      <a href="index.html#hidden-gems">Hidden Gems</a>
+    </div>
+  </footer>
+
+  <!-- ══ MODAL ══ -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal" id="modal">
+      <div class="modal-inner">
+        <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+        <div class="modal-photos" id="modalPhotos"></div>
+        <div class="modal-body">
+          <div class="modal-badge" id="modalBadge"></div>
+          <h2 class="modal-title" id="modalTitle"></h2>
+          <div class="modal-meta" id="modalMeta"></div>
+          <p class="modal-desc" id="modalDesc"></p>
+          <div id="modalMapBtnContainer" style="margin-bottom: 1.5rem;"></div>
+          <div class="modal-tips" id="modalTips"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+const PLACES = {
+
+  "laxmi-vilas": {
+    badge: "Top Attraction",
+    title: "Laxmi Vilas Palace",
+    rating: "4.4 ★",
+    ratingCount: "22,300+ reviews",
+    hours: "9:30 AM – 5:00 PM (Closed Mondays)",
+    desc: "Built in 1890 by Maharaja Sayajirao Gaekwad III, Laxmi Vilas Palace is four times the size of Buckingham Palace and remains one of the grandest privately occupied palaces in the world. Designed in the Indo-Saracenic style, it combines Mughal, Gothic, and European Baroque elements with intricate carvings, stained glass windows, and sweeping marble halls. The Darbar Hall, armory collection, and beautifully maintained grounds are essential stops. An audio guide is available and strongly recommended.",
+    tips: [
+      { label: "Tickets", text: "Book online to skip queues — especially on weekends" },
+      { label: "Duration", text: "Allow 2–3 hours for palace and museum together" },
+      { label: "Closed", text: "Mondays — plan your visit around this" }
+    ],
+    photos: [
+      "assets/images/destinations/vadodara/lv1.jpg",
+      "assets/images/destinations/vadodara/lv2.webp",
+      "assets/images/destinations/vadodara/lv3.webp"
+    ]
+  },
+
+  "fatehsinh-museum": {
+    badge: "Heritage Museum",
+    title: "Maharaja Fatehsinh Museum",
+    rating: "4.3 ★",
+    ratingCount: "3,200+ reviews",
+    hours: "9:30 AM – 5:30 PM (Closed Mondays)",
+    desc: "Set inside the Laxmi Vilas Palace complex, this museum houses one of India's finest royal art collections. The highlights are the Raja Ravi Varma gallery — the Gaekwads were his greatest patrons — alongside European masters including works attributed to Raphael and Murillo, Chinese and Japanese ceramics, bronze sculptures, royal furniture, and an extensive collection of weapons and timepieces. Photography is prohibited inside, which keeps the focus entirely on the art.",
+    tips: [
+      { label: "Highlight", text: "Raja Ravi Varma gallery is the unmissable section" },
+      { label: "Audio Guide", text: "Available on-site — worth the extra cost" },
+      { label: "Combined", text: "Entry included with Laxmi Vilas Palace ticket" }
+    ],
+    photos: [
+      "assets/images/destinations/vadodara/mf1.jpg",
+      "assets/images/destinations/vadodara/mf2.jpg",
+      "assets/images/destinations/vadodara/mf3.jpg"
+    ]
+  },
+
+  "sayaji-baug": {
+    badge: "Local Favourite",
+    title: "Sayaji Baug Zoo & Gardens",
+    rating: "4.4 ★",
+    ratingCount: "51,400+ reviews",
+    hours: "9:00 AM – 5:30 PM daily",
+    desc: "Established in 1879, Sayaji Baug sits within the sprawling Kamati Baug park in the heart of Vadodara. The zoo houses lions, tigers, leopards, crocodiles, and a remarkable aviary passage — one of the most popular sections for families. The surrounding garden is a full destination in itself, with a museum, toy train, and wide walking paths under old trees. Morning visits are calmer and cooler; evenings bring out local families in large numbers.",
+    tips: [
+      { label: "Entry Fee", text: "₹30 zoo + ₹50 aviary + ₹100 museum — per person" },
+      { label: "Best Time", text: "Morning visits for quieter paths and active animals" },
+      { label: "Don't Miss", text: "The aviary passage — best bird section in Gujarat" }
+    ],
+    photos: [
+      "assets/images/destinations/vadodara/sb1.jpg",
+      "assets/images/destinations/vadodara/sb2.jpg",
+      "assets/images/destinations/vadodara/sb3.webp"
+    ]
+  },
+
+  "kirti-stambh": {
+    badge: "Landmark",
+    title: "Kirti Stambh",
+    rating: "4.4 ★",
+    ratingCount: "11,200+ reviews",
+    hours: "Open 24 hours",
+    desc: "A 35-metre tower of pink Songadh stone built in 1935 to commemorate the 60-year reign of Maharaja Sayajirao Gaekwad III — one of the most progressive rulers in Indian history. The tower is topped by a lion facing east and stands at Kirti Stambh Circle near the palace belt. It is most impressive when illuminated at night, and the surrounding area has a pleasant evening atmosphere with local food stalls nearby.",
+    tips: [
+      { label: "Best Time", text: "Evening — the tower is lit up and atmospheric" },
+      { label: "Entry", text: "Free — open at all hours" },
+      { label: "Combine", text: "Easy to pair with Laxmi Vilas Palace nearby" }
+    ],
+    photos: [
+      "assets/images/destinations/vadodara/ks1.webp",
+      "assets/images/destinations/vadodara/ks2.webp",
+      "assets/images/destinations/vadodara/ks3.jpg"
+    ]
+  },
+
+  "tambekar-wada": {
+    badge: "Hidden Gem",
+    title: "Tambekar Wada",
+    rating: "4.3 ★",
+    ratingCount: "295 reviews",
+    hours: "10:00 AM – 5:00 PM daily",
+    desc: "Hidden in the Raopura area of Vadodara's old city, Tambekar Wada is a 19th-century haveli that served as the residence of Bhau Tambekar, Diwan of Baroda. Its interior walls, doors, and ceilings are completely covered with tempera murals painted on dry lime — depicting scenes from the Ramayana, Mahabharata, Krishna's life, and battle scenes featuring both Indian and European soldiers. Entry is free. One of the rarest and most overlooked heritage sites in Gujarat.",
+    tips: [
+      { label: "Entry", text: "Free — one of Vadodara's best free heritage stops" },
+      { label: "Note", text: "Some murals are fading — visit sooner rather than later" },
+      { label: "Crowd Level", text: "Very quiet — often just a handful of visitors" }
+    ],
+    photos: [
+      "assets/images/destinations/vadodara/tw1.jpg",
+      "assets/images/destinations/vadodara/tw2.jpg",
+      "assets/images/destinations/vadodara/tw3.jpg"
+    ]
+  },
+
+  "kirti-mandir": {
+    badge: "Hidden Gem",
+    title: "Kirti Mandir",
+    rating: "4.4 ★",
+    ratingCount: "2,300+ reviews",
+    hours: "9:00 AM – 12:00 PM, 2:30 PM – 5:00 PM daily",
+    desc: "Built in 1936 beside the Vishwamitri River, Kirti Mandir is the royal cenotaph and mausoleum of the Gaekwad dynasty — a \"Temple of Fame\" commissioned by Maharaja Sayajirao III to honour his ancestors. The architecture is striking, topped by a bronze globe showing Akhand Bharat. At night the monument is softly lit and the riverside setting feels completely peaceful. It sees far fewer visitors than the palace circuit but carries the same historical weight.",
+    tips: [
+      { label: "Best Time", text: "Evening — lit up beautifully beside the river" },
+      { label: "Entry", text: "Small entry fee applies" },
+      { label: "Combine", text: "Pair with Sayaji Baug — both are close by" }
+    ],
+    photos: [
+      "assets/images/destinations/vadodara/km1.jpg",
+      "assets/images/destinations/vadodara/km2.jpg",
+      "assets/images/destinations/vadodara/km3.webp"
+    ]
+  },
+
+  "ratri-bazar": {
+    badge: "Night Food",
+    title: "Ratri Bazar Night Market",
+    rating: "4.1 ★",
+    ratingCount: "31,200+ reviews",
+    hours: "6:00 PM – 4:00 AM daily",
+    desc: "Vadodara's most energetic after-dark experience — a sprawling open-air night food market at Karelibaug that comes alive every evening and runs until 4 AM. The signature dish is Veg Matka Biryani, cooked in earthen pots and flavoured with whole spices, but the market also serves pav bhaji, Chinese dishes, Punjabi items, ice cream, and lassi. Thousands of locals visit nightly, making it one of the most authentic night food scenes in Gujarat.",
+    tips: [
+      { label: "Must Try", text: "Veg Matka Biryani — the reason most people come" },
+      { label: "Peak Time", text: "8–10 PM for full market energy and best atmosphere" },
+      { label: "Location", text: "Karelibaug and Ajwa Road are the two main spots" }
+    ],
+    photos: [
+      "assets/images/destinations/vadodara/rb1.jpg",
+      "assets/images/destinations/vadodara/rb2.jpg",
+      "assets/images/destinations/vadodara/rb3.jpg"
+    ]
+  },
+
+  "royal-heritage": {
+    badge: "Why Visit",
+    title: "Royal Heritage",
+    rating: null, ratingCount: null,
+    hours: null,
+    desc: "The Gaekwad dynasty ruled Baroda from 1721 and left behind a city shaped by their extraordinary taste for art, architecture, and progressive governance. Maharaja Sayajirao Gaekwad III — who ruled from 1875 to 1939 — introduced compulsory primary education, abolished untouchability, and commissioned buildings that combined Indo-Saracenic, Gothic, and European styles into something uniquely Baroda. The legacy is visible on almost every major street.",
+    tips: [
+      { label: "Start", text: "Laxmi Vilas Palace is the best first stop" },
+      { label: "Context", text: "Read about Sayajirao III before visiting — it adds depth" },
+      { label: "Combine", text: "Palace → Museum → Kirti Mandir in one day" }
+    ],
+    photos: [
+      "assets/images/destinations/vadodara/rh1.jpg",
+      "assets/images/destinations/vadodara/rh2.jpg",
+      "assets/images/destinations/vadodara/rh3.jpg"
+    ]
+  },
+
+  "food-markets": {
+    badge: "Why Visit",
+    title: "Food And Markets",
+    rating: null, ratingCount: null,
+    hours: null,
+    desc: "Vadodara's food identity runs from morning to midnight. The old city's Mandvi area has breakfast stalls serving local sev usal and jalebi before 9 AM. Mangal Bazar is the city's busiest daytime market — bangles, sarees, spices, and street food packed into a dense network of lanes. By night, Ratri Bazar takes over with Matka Biryani and street snacks running until nearly dawn. It is a city that eats seriously at every hour.",
+    tips: [
+      { label: "Morning", text: "Sev usal breakfast near Mandvi old city lanes" },
+      { label: "Daytime", text: "Mangal Bazar for shopping and local snacks" },
+      { label: "Night", text: "Ratri Bazar from 7 PM for Matka Biryani" }
+    ],
+    photos: [
+      "assets/images/destinations/vadodara/fm1.webp",
+      "assets/images/destinations/vadodara/fm2.jpg",
+      "assets/images/destinations/vadodara/fm3.webp"
+    ]
+  },
+
+  "arts-culture": {
+    badge: "Why Visit",
+    title: "Arts And Culture",
+    rating: null, ratingCount: null,
+    hours: null,
+    desc: "Vadodara is home to the Maharaja Sayajirao University's Faculty of Fine Arts — one of India's most respected art schools — which has shaped the city's creative identity for over a century. Public sculptures, heritage galleries, and an active theatre scene make Baroda feel genuinely cultural. The Gaekwads were among the greatest art patrons in Indian history, and their legacy is visible in both the museum collections and the city's artistic temperament.",
+    tips: [
+      { label: "Art School", text: "MSU Faculty of Fine Arts has public exhibitions" },
+      { label: "Galleries", text: "Ask locals about current shows — scene is active" },
+      { label: "Tambekar Wada", text: "Best example of the city's mural art heritage" }
+    ],
+    photos: [
+      "assets/images/destinations/vadodara/ac1.webp",
+      "assets/images/destinations/vadodara/ac2.webp",
+      "assets/images/destinations/vadodara/ac3.jpg"
+    ]
+  }
+
+};
+
+// ── Modal logic ──
+const backdrop = document.getElementById('modalBackdrop');
+const modal    = document.getElementById('modal');
+const closeBtn = document.getElementById('modalClose');
+
+function openModal(placeKey) {
+  const p = PLACES[placeKey];
+  if (!p) return;
+
+  // Photos
+  const photosEl = document.getElementById('modalPhotos');
+  photosEl.innerHTML = p.photos.map((src, i) => `
+    <div class="modal-photo">
+      <img src="${src}" alt="${p.title} photo ${i+1}" loading="lazy"
+        onerror="this.parentElement.innerHTML='<div class=\'modal-photo-placeholder\'>🏛️</div>'">
+    </div>
+  `).join('');
+
+  // Badge & title
+  document.getElementById('modalBadge').textContent = p.badge;
+  document.getElementById('modalTitle').textContent = p.title;
+
+  // Meta
+  const meta = document.getElementById('modalMeta');
+  meta.innerHTML = '';
+  if (p.rating) meta.innerHTML += `<span>⭐ ${p.rating} (${p.ratingCount})</span>`;
+  if (p.hours)  meta.innerHTML += `<span>🕐 ${p.hours}</span>`;
+
+  // Description
+  document.getElementById('modalDesc').textContent = p.desc;
+
+  // Map Button
+  const mapBtnContainer = document.getElementById('modalMapBtnContainer');
+  if (p.lat && p.lng) {
+    const url = `map.html?lat=${p.lat}&lng=${p.lng}&name=${encodeURIComponent(p.title)}`;
+    const dirUrl = `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}`;
+    mapBtnContainer.innerHTML = `
+      <div style="display:flex; gap:1rem;">
+        <a href="${url}" target="_blank" style="display:inline-flex; align-items:center; gap:0.5rem; padding:0.6rem 1.2rem; background:var(--terracotta); color:var(--white); border-radius:8px; text-decoration:none; font-size:0.85rem; font-weight:600; transition:opacity 0.2s;" onmouseover="this.style.opacity=0.9" onmouseout="this.style.opacity=1">🗺️ View on Interactive Map</a>
+        <a href="${dirUrl}" target="_blank" style="display:inline-flex; align-items:center; gap:0.5rem; padding:0.6rem 1.2rem; background:var(--white); color:var(--terracotta); border:2px solid var(--terracotta); border-radius:8px; text-decoration:none; font-size:0.85rem; font-weight:700; transition:background 0.2s;" onmouseover="this.style.background='rgba(192,98,47,0.05)'" onmouseout="this.style.background='var(--white)'">📍 Get Directions</a>
+      </div>
+    `;
+  } else {
+    mapBtnContainer.innerHTML = '';
+  }
+
+  // Tips
+  document.getElementById('modalTips').innerHTML = p.tips.map(t =>
+    `<div class="modal-tip"><strong>${t.label}</strong>${t.text}</div>`
+  ).join('');
+
+  backdrop.classList.add('active');
+  document.body.style.overflow = 'hidden';
+  modal.scrollTop = 0;
+}
+
+function closeModal() {
+  backdrop.classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+document.querySelectorAll('[data-place]').forEach(el => {
+  el.addEventListener('click', () => openModal(el.dataset.place));
+});
+
+closeBtn.addEventListener('click', closeModal);
+backdrop.addEventListener('click', e => { if (e.target === backdrop) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>

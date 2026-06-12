@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HiddenHive | Discover Popular and Hidden Places</title>
+  <meta name="description" content="Discover top destinations, city trails, and hidden gems across Gujarat with a visual travel guide built around famous places and nearby lesser-known experiences.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header site-header-overlay">
+    <a class="brand" href="#home">HiddenHive</a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="#destinations">Destinations</a>
+      <a href="#cities">Cities</a>
+      <a href="#explore">Explore</a>
+      <a href="#hidden-gems">Hidden Gems</a>
+      <a href="map.html" style="color:var(--text);font-weight:700;">🗺️ Map</a>
+      <a href="ai-planner.html" style="color:var(--accent);font-weight:700;">✦ AI Planner</a>
+      <a href="ai-scanner.html" style="color:var(--accent);font-weight:700;">✦ AI Scanner</a>
+      <button class="add-place-btn" id="open-add-place" type="button">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        Add a Place
+      </button>
+    </nav>
+  </header>
+
+
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-backdrop">
+        <div class="hero-slide is-active" data-theme="desert">
+          <div class="hero-slide-overlay"></div>
+        </div>
+        <div class="hero-slide" data-theme="coast">
+          <div class="hero-slide-overlay"></div>
+        </div>
+        <div class="hero-slide" data-theme="heritage">
+          <div class="hero-slide-overlay"></div>
+        </div>
+        <div class="hero-slide" data-theme="river">
+          <div class="hero-slide-overlay"></div>
+        </div>
+        <div class="hero-slide" data-theme="lake">
+          <div class="hero-slide-overlay"></div>
+        </div>
+      </div>
+
+      <div class="hero-location" id="hero-location">
+        <h2 id="hero-location-title">Somnath Temple</h2>
+        <p id="hero-location-subtitle">Gir Somnath</p>
+      </div>
+
+    </section>
+
+    <section class="top-destinations section-shell" id="destinations">
+      <div class="section-title-row section-title-row-dark reveal">
+        <h2 class="section-display-title">Discover Top Destinations</h2>
+      </div>
+
+      <div class="destination-showcase reveal">
+        <div class="destination-frame tile-unity" id="destination-frame">
+          <div class="destination-frame-overlay"></div>
+
+          <a class="destination-stage tile-unity" id="destination-stage" href="statue-of-unity.html">
+            <div class="destination-stage-overlay"></div>
+            <div class="destination-stage-copy">
+              <h3 id="destination-title">Statue of Unity</h3>
+              <p id="destination-location">Kevadia</p>
+              <p id="destination-description">Epic scale, river views, and a strong starting point for nearby eco-tourism spots.</p>
+            </div>
+          </a>
+
+          <div class="destination-controls">
+            <button class="destination-arrow" id="destination-prev" type="button" aria-label="Previous destination">
+              <span aria-hidden="true">&larr;</span>
+            </button>
+            <button class="destination-arrow" id="destination-next" type="button" aria-label="Next destination">
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="city-discovery section-shell" id="cities">
+      <div class="section-title-row section-title-row-light reveal">
+        <h2 class="section-display-title">Explore Cities</h2>
+      </div>
+
+      <div class="city-carousel reveal tile-city-backdrop" id="city-carousel">
+        <div class="city-carousel-overlay"></div>
+        <button class="city-arrow city-arrow-left" id="city-prev" type="button" aria-label="Previous city">
+          <span aria-hidden="true">&#8249;</span>
+        </button>
+
+        <div class="city-stage" aria-label="City cards">
+          <article class="city-panel tile-ahmedabad is-active" data-city-index="0">
+            <div class="city-panel-overlay"></div>
+            <div class="city-panel-copy">
+              <h3>Ahmedabad</h3>
+              <p>Sabarmati, pol streets, and hidden heritage corners.</p>
+              <a class="city-panel-cta" href="ahmedabad.html">Explore</a>
+            </div>
+          </article>
+          <article class="city-panel tile-vadodara" data-city-index="1">
+              <div class="city-panel-overlay"></div>
+              <div class="city-panel-copy">
+                <h3>Vadodara</h3>
+                <p>Royal palaces, mural havelis, and a night food culture all its own.</p>
+                <a class="city-panel-cta" href="vadodara.html">Explore</a>
+              </div>
+          </article>
+          <article class="city-panel tile-surat" data-city-index="2">
+            <div class="city-panel-overlay"></div>
+            <div class="city-panel-copy">
+              <h3>Surat</h3>
+              <p>Urban energy, food culture, and nearby relaxed escapes.</p>
+              <a class="city-panel-cta" href="surat.html">Explore</a>
+            </div>
+          </article>
+          <article class="city-panel tile-junagadh" data-city-index="3">
+            <div class="city-panel-overlay"></div>
+            <div class="city-panel-copy">
+              <h3>Junagadh</h3>
+              <p>Historic routes, Girnar stories, and lesser-seen nature spots.</p>
+              <a class="city-panel-cta" href="junagadh.html">Explore</a>
+            </div>
+          </article>
+          <article class="city-panel tile-bhuj" data-city-index="4">
+            <div class="city-panel-overlay"></div>
+            <div class="city-panel-copy">
+              <h3>Bhuj</h3>
+              <p>Craft traditions and hidden local experiences beyond the headline desert.</p>
+              <a class="city-panel-cta" href="bhuj.html">Explore</a>
+            </div>
+          </article>
+        </div>
+
+        <button class="city-arrow city-arrow-right" id="city-next" type="button" aria-label="Next city">
+          <span aria-hidden="true">&#8250;</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="explore-gujarat section-shell" id="explore">
+      <div class="explore-scroll" id="explore-scroll">
+        <div class="explore-sticky">
+          <div class="explore-ui">
+            <h2 class="explore-heading">Explore Gujarat</h2>
+            <div class="explore-tabs">
+              <span class="explore-tab is-active">District</span>
+              <span class="explore-tab">Zone</span>
+              <span class="explore-tab">Experience</span>
+            </div>
+          </div>
+
+          <div class="explore-slide is-visible tile-explore-one" data-explore-index="0">
+            <div class="explore-slide-overlay"></div>
+            <div class="explore-slide-card">
+              <h2>Explore Gujarat</h2>
+              <p>Move through districts, landscapes, and lesser-known places with a cinematic scroll-led experience.</p>
+              <a href="#hidden-gems" class="explore-link">Know More</a>
+            </div>
+          </div>
+          <div class="explore-slide tile-explore-two" data-explore-index="1">
+            <div class="explore-slide-overlay"></div>
+            <div class="explore-slide-card">
+              <h2>Coastal Gujarat</h2>
+              <p>As the user scrolls, the next visual should rise from below and take over the stage naturally.</p>
+              <a href="#hidden-gems" class="explore-link">Know More</a>
+            </div>
+          </div>
+          <div class="explore-slide tile-explore-three" data-explore-index="2">
+            <div class="explore-slide-overlay"></div>
+            <div class="explore-slide-card">
+              <h2>Hill And Forest Trails</h2>
+              <p>Use this for atmospheric places that expand Gujarat beyond the main hero and top destinations.</p>
+              <a href="#hidden-gems" class="explore-link">Know More</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hidden-gems section-shell" id="hidden-gems">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Signature Section</p>
+        <h2>Hidden Gems Near Famous Places</h2>
+        <p>This is the core idea that makes your website different from a general tourism portal.</p>
+      </div>
+
+      <div class="gem-showcase">
+        <article class="gem-feature reveal">
+          <div class="gem-feature-visual tile-unity-anchor"></div>
+          <div class="gem-feature-copy">
+            <span class="pill">Popular Place</span>
+            <h3>Statue of Unity</h3>
+            <p>Use one iconic place as the anchor, then guide visitors toward quieter nearby experiences around Kevadia.</p>
+          </div>
+        </article>
+
+        <div class="gem-list">
+          <article class="gem-card reveal">
+            <span class="gem-card-label">Nearby Hidden Gem</span>
+            <h3>Sardar Sarovar Dam</h3>
+            <p>A strong nearby stop that adds scale, river views, and a more complete Kevadia experience.</p>
+          </article>
+          <article class="gem-card reveal">
+            <span class="gem-card-label">Nearby Hidden Gem</span>
+            <h3>Valley of Flowers</h3>
+            <p>A softer visual break with landscaped paths and a calmer atmosphere after the main landmark visit.</p>
+          </article>
+          <article class="gem-card reveal">
+            <span class="gem-card-label">Nearby Hidden Gem</span>
+            <h3>Jungle Safari</h3>
+            <p>Adds a nature-driven experience so the trip feels broader than just one famous photo stop.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ── User-Submitted Places ───────────────────────────────── -->
+  <section class="user-gems-section" id="community-places">
+    <div class="user-gems-heading">
+      <h2>Community Discoveries</h2>
+      <span class="user-gems-badge" id="ug-count-badge">0</span>
+    </div>
+    <p class="user-gems-subtitle">Places suggested by travellers like you and approved by our team.</p>
+    <div id="ug-grid" class="user-gems-grid">
+      <p class="user-gems-empty">No community places yet — be the first to add one!</p>
+    </div>
+  </section>
+
+    <!-- AI Planner CTA -->
+  <section style="padding:4rem 5vw;background:linear-gradient(135deg,#0f2540 0%,#1a3a5c 50%,#0f2540 100%);">
+    <div style="max-width:700px;margin:0 auto;text-align:center;">
+      <div style="display:inline-flex;align-items:center;gap:0.5rem;background:rgba(234,137,20,0.15);border:1px solid rgba(234,137,20,0.4);color:#ea8914;border-radius:99px;padding:0.3rem 1rem;font-size:0.72rem;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;margin-bottom:1.4rem;">✦ New Feature</div>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;color:white;line-height:1.15;">Plan Your Gujarat Trip with <em style="color:#ea8914;">AI Assistance</em></h2>
+      <p style="color:rgba(255,255,255,0.6);margin-top:1rem;font-size:0.9rem;line-height:1.7;">Answer a few questions and get a personalised day-by-day Gujarat itinerary covering cities, hidden gems, food and tips.</p>
+      <a href="ai-planner.html" style="display:inline-flex;align-items:center;gap:0.6rem;margin-top:2rem;padding:0.9rem 2rem;background:linear-gradient(135deg,#ea8914,#d4760a);color:white;border-radius:12px;font-family:'Manrope',sans-serif;font-weight:700;font-size:0.95rem;text-decoration:none;">✦ Build My Itinerary</a>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div>
+      <strong>HiddenHive</strong>
+      <p>Built to help travelers discover both the famous and the forgotten corners of Gujarat.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#destinations">Top Destinations</a>
+      <a href="#cities">Cities</a>
+      <a href="#hidden-gems">Hidden Gems</a>
+      <a href="map.html">Interactive Map</a>
+      <a href="#community-places">Community Places</a>
+      <a href="ai-scanner.html">AI Scanner</a>
+    </div>
+  </footer>
+
+
+
+  <!-- ── Add Place Modal ──────────────────────────────────────── -->
+  <div class="ap-overlay" id="ap-overlay" role="dialog" aria-modal="true" aria-labelledby="ap-modal-title">
+    <div class="ap-modal">
+      <div class="ap-modal-header">
+        <div class="ap-modal-title-group">
+          <h2 id="ap-modal-title">Suggest a Place</h2>
+          <p>Know a hidden gem? Submit it for review — we'll add it if approved.</p>
+        </div>
+        <button class="ap-close" id="ap-close" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <div id="ap-form-wrap">
+        <div class="ap-field">
+          <label for="ap-name">Place Name <span style="color:#e53935">*</span></label>
+          <input type="text" id="ap-name" placeholder="e.g. Girnar Wildlife Sanctuary" maxlength="80" />
+        </div>
+        <div class="ap-row">
+          <div class="ap-field">
+            <label for="ap-city">City / Region <span style="color:#e53935">*</span></label>
+            <select id="ap-city">
+              <option value="">— Select —</option>
+              <option>Ahmedabad</option>
+              <option>Vadodara</option>
+              <option>Surat</option>
+              <option>Junagadh</option>
+              <option>Bhuj / Kutch</option>
+              <option>Dwarka</option>
+              <option>Somnath</option>
+              <option>Kevadia</option>
+              <option>Rajkot</option>
+              <option>Gandhinagar</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="ap-field">
+            <label for="ap-category">Category <span style="color:#e53935">*</span></label>
+            <select id="ap-category">
+              <option value="">— Select —</option>
+              <option>Hidden Gem</option>
+              <option>Heritage / History</option>
+              <option>Nature / Wildlife</option>
+              <option>Religious / Spiritual</option>
+              <option>Adventure</option>
+              <option>Food &amp; Culture</option>
+              <option>Beach / Coastal</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="ap-field">
+          <label for="ap-desc">Description <span style="color:#e53935">*</span></label>
+          <textarea id="ap-desc" placeholder="Tell us what makes this place special — what to see, best time to visit, how to get there…" maxlength="600"></textarea>
+        </div>
+        <div class="ap-field">
+          <label for="ap-submitter">Your Name (optional)</label>
+          <input type="text" id="ap-submitter" placeholder="Anonymous" maxlength="60" />
+        </div>
+        <div id="ap-error" class="ap-error-msg"></div>
+        <button class="ap-submit" id="ap-submit" type="button">Submit for Review</button>
+      </div>
+
+      <div id="ap-success-wrap" style="display:none;">
+        <div class="ap-success">
+          <div class="ap-success-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.5 5.5 10-10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Thank you!</h3>
+          <p>Your suggestion has been sent for admin review.<br>Once approved, it will appear under <em id="ap-success-category"></em>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="add-place.js"></script>
+
+</body>

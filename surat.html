@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Surat | HiddenHive</title>
+  <meta name="description" content="Explore Surat through a historic fort, riverside temples, famous local food, textile markets, and a practical city visit guide.">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --sand: #f5ede0;
+      --warm: #e8d5b7;
+      --terracotta: #c0622f;
+      --terracotta-dark: #9b4a1f;
+      --forest: #2d5016;
+      --gold: #b8860b;
+      --ink: #1a1208;
+      --muted: #6b5a3e;
+      --white: #fdfaf5;
+      --card-bg: #fffdf8;
+      --shadow: 0 4px 24px rgba(26,18,8,0.10);
+      --shadow-lg: 0 12px 48px rgba(26,18,8,0.18);
+      --radius: 12px;
+    }
+
+    body {
+      font-family: 'Manrope', sans-serif;
+      background: var(--sand);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    /* ── HEADER ── */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem; height: 60px;
+      background: rgba(245,237,224,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--warm);
+    }
+    .brand { font-family: 'Great Vibes', cursive; font-size: 1.8rem; color: var(--terracotta); text-decoration: none; }
+    .site-nav a { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.05em; color: var(--muted); text-decoration: none; margin-left: 1.5rem; text-transform: uppercase; transition: color 0.2s; }
+    .site-nav a:hover { color: var(--terracotta); }
+
+    /* ── HERO ── */
+    .city-hero { padding: 2rem; }
+    .city-hero-card {
+      position: relative; border-radius: 20px; overflow: hidden;
+      height: 420px;
+      background: linear-gradient(135deg, #0f2027 0%, #203a43 40%, #2c5364 100%);
+      display: flex; align-items: flex-end;
+    }
+    .city-hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(26,18,8,0.75) 0%, transparent 60%);
+    }
+    .city-hero-copy { position: relative; z-index: 1; padding: 2.5rem; color: var(--white); }
+    .city-hero-copy h1 { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; font-weight: 700; line-height: 1; margin: 0.3rem 0 0.8rem; }
+    .city-hero-copy p { font-size: 0.95rem; max-width: 520px; opacity: 0.88; }
+    .city-page-kicker { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #f4b97a; }
+
+    /* ── SECTIONS ── */
+    .section-shell { max-width: 1100px; margin: 0 auto; padding: 0 2rem 3rem; }
+    .city-page-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; margin-bottom: 2rem; }
+    .city-page-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 0.4rem; }
+    .city-page-intro h2, .city-page-heading h2 { font-family: 'Cormorant Garamond', serif; font-size: 2.1rem; font-weight: 700; color: var(--ink); line-height: 1.15; }
+    .city-page-intro > p { font-size: 0.95rem; color: var(--muted); padding-top: 1.8rem; }
+    .city-page-heading { margin-bottom: 1.5rem; }
+
+    /* ── GRIDS ── */
+    .city-page-grid { display: grid; gap: 1.2rem; }
+    .city-page-grid-three { grid-template-columns: repeat(3, 1fr); }
+    .city-page-grid-two { grid-template-columns: 1fr 1fr; }
+
+    /* ── CARDS ── */
+    .city-page-card {
+      background: var(--card-bg);
+      border: 1px solid var(--warm);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.5rem;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      position: relative; overflow: hidden;
+    }
+    .city-page-card::after {
+      content: '→';
+      position: absolute; right: 1.2rem; bottom: 1rem;
+      font-size: 1rem; color: var(--terracotta); opacity: 0;
+      transition: opacity 0.2s, right 0.2s;
+    }
+    .city-page-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: var(--terracotta); }
+    .city-page-card:hover::after { opacity: 1; right: 1rem; }
+    .city-page-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--ink); }
+    .city-page-card p { font-size: 0.875rem; color: var(--muted); line-height: 1.6; }
+
+    /* Card image */
+    .city-page-card .card-image {
+      width: 100%; height: 160px; overflow: hidden;
+      border-radius: 8px; margin-bottom: 1rem;
+    }
+    .city-page-card .card-image img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.4s;
+    }
+    .city-page-card:hover .card-image img { transform: scale(1.05); }
+
+    /* Feature card */
+    .city-page-feature {
+      background: linear-gradient(135deg, #0f2027, #203a43);
+      border-radius: var(--radius);
+      min-height: 280px;
+      display: flex; align-items: flex-end;
+      position: relative; overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .city-page-feature:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+    .city-page-feature-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(26,18,8,0.8) 0%, transparent 55%); }
+    .city-page-feature-copy { position: relative; z-index: 1; padding: 1.8rem; color: var(--white); }
+    .city-page-feature-copy h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .city-page-feature-copy p { font-size: 0.85rem; opacity: 0.88; }
+
+    .city-page-list { display: flex; flex-direction: column; gap: 1rem; }
+
+    /* ── FOOTER ── */
+    .site-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 2rem;
+      border-top: 1px solid var(--warm);
+      font-size: 0.85rem; color: var(--muted);
+    }
+    .footer-links a { color: var(--muted); text-decoration: none; margin-left: 1.2rem; }
+    .footer-links a:hover { color: var(--terracotta); }
+
+    /* ══════════════════════════════════════
+       MODAL SYSTEM
+    ══════════════════════════════════════ */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 1000;
+      background: rgba(26,18,8,0.65);
+      backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 1.5rem;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .modal-backdrop.active { opacity: 1; pointer-events: all; }
+
+    .modal {
+      background: var(--white);
+      border-radius: 20px;
+      width: 100%; max-width: 820px;
+      max-height: 90vh;
+      overflow-y: auto;
+      transform: translateY(28px) scale(0.97);
+      transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+      box-shadow: var(--shadow-lg);
+    }
+    .modal-backdrop.active .modal { transform: translateY(0) scale(1); }
+
+    .modal-close {
+      position: absolute; top: 1.1rem; right: 1.2rem;
+      background: rgba(26,18,8,0.12); border: none; border-radius: 50%;
+      width: 36px; height: 36px; cursor: pointer;
+      font-size: 1.1rem; color: var(--ink);
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s; z-index: 10;
+    }
+    .modal-close:hover { background: rgba(26,18,8,0.2); }
+
+    .modal-inner { position: relative; }
+
+    /* Photo strip */
+    .modal-photos {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      grid-template-rows: 180px 180px;
+      gap: 4px;
+      border-radius: 20px 20px 0 0;
+      overflow: hidden;
+    }
+    .modal-photo { overflow: hidden; background: #c0a882; position: relative; }
+    .modal-photo:first-child { grid-row: 1 / 3; }
+    .modal-photo img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.4s;
+    }
+    .modal-photo:hover img { transform: scale(1.04); }
+    .modal-photo-placeholder {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.5rem; opacity: 0.3;
+    }
+
+    /* Modal body */
+    .modal-body { padding: 1.8rem 2rem 2rem; }
+
+    .modal-badge {
+      display: inline-block;
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--terracotta);
+      background: rgba(192,98,47,0.1);
+      border-radius: 20px; padding: 0.25rem 0.75rem;
+      margin-bottom: 0.7rem;
+    }
+    .modal-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; font-weight: 700;
+      color: var(--ink); margin-bottom: 0.6rem; line-height: 1.15;
+    }
+    .modal-meta {
+      display: flex; flex-wrap: wrap; gap: 0.8rem;
+      margin-bottom: 1rem; font-size: 0.8rem; color: var(--muted);
+    }
+    .modal-meta span { display: flex; align-items: center; gap: 0.3rem; }
+    .modal-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.5rem; }
+
+    /* Tips strip */
+    .modal-tips { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 1.2rem; }
+    .modal-tip {
+      background: var(--sand); border-radius: 8px; padding: 0.6rem 0.9rem;
+      font-size: 0.78rem; color: var(--muted); flex: 1; min-width: 140px;
+    }
+    .modal-tip strong { display: block; color: var(--ink); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.2rem; }
+
+    /* Scrollbar */
+    .modal::-webkit-scrollbar { width: 5px; }
+    .modal::-webkit-scrollbar-track { background: transparent; }
+    .modal::-webkit-scrollbar-thumb { background: var(--warm); border-radius: 99px; }
+
+    @media (max-width: 700px) {
+      .city-page-grid-three { grid-template-columns: 1fr; }
+      .city-page-grid-two { grid-template-columns: 1fr; }
+      .city-page-intro { grid-template-columns: 1fr; }
+      .modal-photos { grid-template-columns: 1fr; grid-template-rows: 200px 120px 120px; }
+      .modal-photo:first-child { grid-row: 1 / 2; }
+      .modal-body { padding: 1.2rem; }
+      .modal-title { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body class="city-page">
+
+  <header class="site-header">
+    <a class="brand" href="index.html#home">HiddenHive</a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="index.html#destinations">Destinations</a>
+      <a href="index.html#cities">Cities</a>
+      <a href="index.html#explore">Explore</a>
+      <a href="index.html#hidden-gems">Hidden Gems</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="city-hero section-shell">
+      <div class="city-hero-card" style="background-image: url('assets/images/cities/surat.png'); background-size: cover; background-position: center;">
+        <div class="city-hero-overlay"></div>
+        <div class="city-hero-copy">
+          <p class="city-page-kicker">City Guide</p>
+          <h1>Surat</h1>
+          <p>A city of diamond trade, Tapi riverside calm, a restored Mughal-era fort, and a food culture so distinct it has its own vocabulary — Surat rewards those who look past the surface.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY VISIT -->
+    <section class="city-page-section section-shell">
+      <div class="city-page-intro">
+        <div>
+          <p class="city-page-label">Why Visit</p>
+          <h2>Why Surat stands out</h2>
+        </div>
+        <p>Surat is Gujarat's most underestimated city. A restored 16th-century fort, the riverfront Ambika Niketan temple, world-class textile markets, and a local food tradition built around locho, ghari, and street snacks give the city a character that is unmistakably its own.</p>
+      </div>
+
+      <div class="city-page-grid city-page-grid-three">
+        <article class="city-page-card" data-place="historic-port">
+          <div class="card-image">
+            <img src="assets/images/destinations/surat/hp1.jpg" alt="Historic Port City Surat">
+          </div>
+          <h3>Historic Port City</h3>
+          <p>Once India's largest port and the Mughal Empire's gateway to Mecca — Surat's fort and old quarter carry layers of trade history spanning Portuguese, Dutch, English, and Mughal influence.</p>
+        </article>
+        <article class="city-page-card" data-place="food-capital">
+          <div class="card-image">
+            <img src="assets/images/destinations/surat/fc1.jpg" alt="Food Capital Surat">
+          </div>
+          <h3>Food Capital</h3>
+          <p>Surat is one of Gujarat's most celebrated food cities — locho, ghari, Surti undhiyu, and the street food of Khaudhra Gali are reason enough to visit.</p>
+        </article>
+        <article class="city-page-card" data-place="textile-diamonds">
+          <div class="card-image">
+            <img src="assets/images/destinations/surat/td1.webp" alt="Textile and Diamonds Surat">
+          </div>
+          <h3>Textile and Diamonds</h3>
+          <p>The city processes the majority of the world's diamonds and produces a huge share of India's textiles — markets like Millennium Textile Market offer a window into that scale.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- TOP ATTRACTIONS -->
+    <section class="city-page-section section-shell">
+      <div class="city-page-heading">
+        <p class="city-page-label">Top Attractions</p>
+        <h2>Famous places to start with</h2>
+      </div>
+
+      <div class="city-page-grid city-page-grid-two">
+        <article class="city-page-feature" data-place="surat-castle"
+          style="background-image: url('assets/images/destinations/surat/sc1.jpg'); background-size: cover; background-position: center;">
+          <div class="city-page-feature-overlay"></div>
+          <div class="city-page-feature-copy">
+            <h3>Surat Castle</h3>
+            <p>A 16th-century fort beautifully restored by the Surat Municipal Corporation — museum galleries on trade history, Mughal artifacts, weapons, and coins.</p>
+          </div>
+        </article>
+        <div class="city-page-list">
+          <article class="city-page-card" data-place="ambika-niketan">
+            <h3>Shri Ambika Niketan Mandir</h3>
+            <p>A riverside temple dedicated to Goddess Ambika on the banks of the Tapi — serene, beautifully maintained, and a genuine local landmark rather than a tourist stop.</p>
+          </article>
+          <article class="city-page-card" data-place="botanical-garden">
+            <h3>Sneh Rashmi Botanical Garden</h3>
+            <p>A large garden along the Tapi River with over 1,000 plant varieties, a cactus greenhouse, themed forest zones, and a toy train. Open 9 AM – 10 PM.</p>
+          </article>
+          <article class="city-page-card" data-place="dumas-beach">
+            <h3>Dumas Beach</h3>
+            <p>A coastal stretch south of the city known for its distinctive black sand — best in the early evening with local food stalls and a laid-back sea breeze atmosphere.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HIDDEN GEMS -->
+    <section class="city-page-section section-shell">
+      <div class="city-page-heading">
+        <p class="city-page-label">Hidden Gems Nearby</p>
+        <h2>Underrated experiences around Surat</h2>
+      </div>
+
+      <div class="city-page-grid city-page-grid-three">
+        <article class="city-page-card" data-place="khaudhra-gali">
+          <h3>Khaudhra Gali Street Food</h3>
+          <p>A six-decade-old street food lane with Surati snacks, dosas, and local flavors that have never needed a marketing campaign — just generations of regulars who know where to go.</p>
+        </article>
+        <article class="city-page-card" data-place="jani-locho">
+          <h3>Jani Locho House</h3>
+          <p>The most talked-about locho shop in the city — open from 7 AM, drawing locals and food travelers alike for Surat's most iconic street snack. Go on a weekday to avoid crowds.</p>
+        </article>
+        <article class="city-page-card" data-place="textile-market">
+          <h3>Millennium Textile Market</h3>
+          <p>The heart of Surat's vast textile trade — a wholesale market best visited on weekday mornings when it is fully active, even if buying is not the goal.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- BEST EXPERIENCES -->
+    <section class="city-page-section section-shell">
+      <div class="city-page-heading">
+        <p class="city-page-label">Best Experiences</p>
+        <h2>How to enjoy Surat better</h2>
+      </div>
+
+      <div class="city-page-grid city-page-grid-two">
+        <article class="city-page-card" data-place="surat-castle">
+          <h3>Fort and Old Quarter</h3>
+          <p>Start at Surat Castle when it opens at 10 AM — allow two to three hours for the restored fort and museum galleries, then walk the old market lanes nearby for the port city's older character.</p>
+        </article>
+        <article class="city-page-card" data-place="ambika-niketan">
+          <h3>Riverside Morning</h3>
+          <p>The Ambika Niketan temple is most atmospheric between 7 and 9 AM with morning prayers underway and the Tapi River at its calmest. Combine with a walk through Jawaharlal Nehru Garden.</p>
+        </article>
+        <article class="city-page-card" data-place="food-capital">
+          <h3>Food Trail</h3>
+          <p>Build a food route into your day — locho in the morning, snacks at Khaudhra Gali in the afternoon, and a local sweet shop's ghari in the evening. Surat rewards planned eating.</p>
+        </article>
+        <article class="city-page-card" data-place="dumas-beach">
+          <h3>Dumas at Dusk</h3>
+          <p>Head to Dumas Beach in the late afternoon — the black sand shoreline, sea breeze, and street food stalls make for a very different, quieter side of Surat as the city cools down.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- PLAN YOUR VISIT -->
+    <section class="city-page-section section-shell">
+      <div class="city-page-heading">
+        <p class="city-page-label">Plan Your Visit</p>
+        <h2>Quick planning notes</h2>
+      </div>
+
+      <div class="city-page-grid city-page-grid-three">
+        <article class="city-page-card">
+          <h3>Best Time</h3>
+          <p>October to March is the most comfortable period for walking and outdoor exploration. Surat is a year-round city but summer heat and monsoon can limit outdoor activity.</p>
+        </article>
+        <article class="city-page-card">
+          <h3>How To Reach</h3>
+          <p>Surat has a well-connected airport with flights from major cities. It is also a key stop on the Mumbai–Ahmedabad rail and road corridor — one of Gujarat's most accessible cities.</p>
+        </article>
+        <article class="city-page-card">
+          <h3>Trip Duration</h3>
+          <p>One full day covers the main highlights comfortably. Add a second day if you want to explore textile markets, Dumas Beach, and the wider food culture at a slower pace.</p>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <strong>HiddenHive</strong>
+      <p>Built to help travelers discover both the famous and the forgotten corners of Gujarat.</p>
+    </div>
+    <div class="footer-links">
+      <a href="index.html#home">Home</a>
+      <a href="index.html#cities">Cities</a>
+      <a href="index.html#hidden-gems">Hidden Gems</a>
+    </div>
+  </footer>
+
+  <!-- ══ MODAL ══ -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal" id="modal">
+      <div class="modal-inner">
+        <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+        <div class="modal-photos" id="modalPhotos"></div>
+        <div class="modal-body">
+          <div class="modal-badge" id="modalBadge"></div>
+          <h2 class="modal-title" id="modalTitle"></h2>
+          <div class="modal-meta" id="modalMeta"></div>
+          <p class="modal-desc" id="modalDesc"></p>
+          <div id="modalMapBtnContainer" style="margin-bottom: 1.5rem;"></div>
+          <div class="modal-tips" id="modalTips"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+const PLACES = {
+
+  "surat-castle": {
+    badge: "Top Attraction",
+    title: "Surat Castle",
+    rating: "4.5 ★",
+    ratingCount: "251 reviews",
+    hours: "10:00 AM – 4:00 PM Tue–Sat, 10:00 AM – 5:00 PM Sun (Closed Mondays)",
+    desc: "Built in the 16th century and beautifully restored by the Surat Municipal Corporation, Surat Castle — locally called Killo — is the site of India's first English factory and the launch point of Mughal sea pilgrimages to Mecca. Museum galleries inside cover Surat's extraordinary port history, Mughal artifacts, weapons, coins, and trade documents. A dedicated app provides a virtual tour. Staff are knowledgeable and guided explanations are available. Allow 3–4 hours to do it properly.",
+    tips: [
+      { label: "Duration", text: "Allow 3–4 hours — there is more depth than expected" },
+      { label: "Entry Fee", text: "₹100 per person" },
+      { label: "App", text: "Download the Surat Fort app for a virtual tour guide" }
+    ],
+    photos: [
+      "assets/images/destinations/surat/sc1.jpg",
+      "assets/images/destinations/surat/sc2.jpg",
+      "assets/images/destinations/surat/sc3.jpg"
+    ]
+  },
+
+  "ambika-niketan": {
+    badge: "Heritage Temple",
+    title: "Shri Ambika Niketan Mandir",
+    rating: "4.7 ★",
+    ratingCount: "15,100+ reviews",
+    hours: "7:00 AM – 1:00 PM, 3:00 PM – 10:00 PM daily",
+    desc: "Situated directly on the banks of the Tapi River, Ambika Niketan is one of Surat's most beloved temples — dedicated to Goddess Ambika and deeply rooted in the city's daily spiritual life. The architecture is elegant, the idol beautifully adorned, and the riverside location creates a calm that is rare in a city as commercially active as Surat. Morning visits during puja are the most atmospheric. The temple regularly holds havans and yagnas that draw large local gatherings.",
+    tips: [
+      { label: "Best Time", text: "7–9 AM for morning puja and Tapi River calm" },
+      { label: "Dress Code", text: "Modest dress expected — remove footwear at entry" },
+      { label: "Midday Break", text: "Closed 1–3 PM daily — plan your visit around this" }
+    ],
+    photos: [
+      "assets/images/destinations/surat/an1.jpg",
+      "assets/images/destinations/surat/an2.jpg",
+      "assets/images/destinations/surat/an3.jpg"
+    ]
+  },
+
+  "botanical-garden": {
+    badge: "Nature & Leisure",
+    title: "Sneh Rashmi Botanical Garden",
+    rating: "4.3 ★",
+    ratingCount: "19,400+ reviews",
+    hours: "9:00 AM – 10:00 PM (Closed Thursdays)",
+    desc: "Inaugurated in 2011 and maintained by the Surat Municipal Corporation, Sneh Rashmi Botanical Garden sits along the Tapi River on Ugat–Bhesan Road. The sprawling grounds hold over 1,000 plant varieties including ornamental, medicinal, and tropical species, alongside a cactus greenhouse, Herbal Forest, Nakshatra Van, and Bamboo Woods zones. A toy train runs through the garden offering sweeping views at ₹60 for adults. Best visited in the morning or evening when the heat eases.",
+    tips: [
+      { label: "Closed", text: "Thursdays — plan your visit on any other day" },
+      { label: "Toy Train", text: "₹60 adults, ₹30 kids — worth taking for the views" },
+      { label: "Best Time", text: "Morning or after 5 PM to avoid midday heat" }
+    ],
+    photos: [
+      "assets/images/destinations/surat/bg1.jpg",
+      "assets/images/destinations/surat/bg2.jpg",
+      "assets/images/destinations/surat/bg3.jpg"
+    ]
+  },
+
+  "dumas-beach": {
+    badge: "Coastal Escape",
+    title: "Dumas Beach",
+    rating: "4.2 ★",
+    ratingCount: "14,400+ reviews",
+    hours: "Open all day — evenings best",
+    desc: "Located about 21 km from Surat city, Dumas Beach is known for its distinctive black sand, local food stalls, and a lively evening atmosphere that draws families and groups from across the city. The beach has a Chowpatty-style energy in the evenings with snack stalls, rides, and sea breeze. Cleanliness varies and the beach is best approached as a short local outing rather than a resort experience. Sunset timing makes for the most rewarding visit.",
+    tips: [
+      { label: "Best Time", text: "Late afternoon and sunset — cooler and more active" },
+      { label: "Crowd Level", text: "Busy on weekends — weekday evenings are calmer" },
+      { label: "Food", text: "Local snack stalls on-site — try the Maggi and frankies" }
+    ],
+    photos: [
+      "assets/images/destinations/surat/db1.png",
+      "assets/images/destinations/surat/db2.jpg",
+      "assets/images/destinations/surat/db3.jpg"
+    ]
+  },
+
+  "khaudhra-gali": {
+    badge: "Hidden Gem",
+    title: "Khaudhra Gali Street Food",
+    rating: "4.3 ★",
+    ratingCount: "521 reviews",
+    hours: "Evening hours — most stalls open from 5 PM",
+    desc: "A six-decade-old street food lane near Kiran Chowk in Nana Varachha that has been feeding Surat residents long before food tourism became a concept. The lane is famous for Mahesh Dosa, cheesy ghotala dosa, pav bhaji, crispy snacks, and an assortment of Surati flavors that simply don't exist anywhere else. Affordable, authentic, and completely local — the kind of place you hear about from a Surti friend rather than a travel guide.",
+    tips: [
+      { label: "Signature", text: "Ghotala dosa at Mahesh Dosa — a Surat original" },
+      { label: "Timing", text: "Evening from 5 PM when stalls are fully set up" },
+      { label: "Prices", text: "Very reasonable — this is genuine street food pricing" }
+    ],
+    photos: [
+      "assets/images/destinations/surat/kg1.webp",
+      "assets/images/destinations/surat/kg2.jpg",
+      "assets/images/destinations/surat/kg3.webp"
+    ]
+  },
+
+  "jani-locho": {
+    badge: "Food Stop",
+    title: "Jani Locho & Khaman House",
+    rating: "4.2 ★",
+    ratingCount: "729 reviews",
+    hours: "7:00 AM – 7:00 PM daily",
+    desc: "One of Surat's most established locho shops — serving the city's most iconic street snack since early morning every day. Locho is a soft, steamed gram flour dish unique to Surat, served warm with chutneys and toppings. Jani's butter locho and oil locho are the house specialties, alongside fafda, kachori, and jalebi. Open from 7 AM — the best time to visit is right at opening when everything is freshly prepared and the morning crowd of regulars gives the place its real energy.",
+    tips: [
+      { label: "Order", text: "Butter locho is the house special — start there" },
+      { label: "Best Time", text: "7–9 AM when everything is freshly made" },
+      { label: "Also Try", text: "Fafda and jalebi alongside the locho" }
+    ],
+    photos: [
+      "assets/images/destinations/surat/jl1.jpg",
+      "assets/images/destinations/surat/jl2.jpg",
+      "assets/images/destinations/surat/jl3.jpg"
+    ]
+  },
+
+  "textile-market": {
+    badge: "Trade Experience",
+    title: "Millennium Textile Market",
+    rating: null, ratingCount: null,
+    hours: "Weekday mornings — most active 9 AM – 1 PM",
+    desc: "Surat produces an estimated 40% of India's textile output and the Millennium Textile Market is one of the best places to witness that scale. Hundreds of shops across multiple floors deal in sarees, dress materials, embroidered fabrics, and wholesale cloth in quantities that are genuinely staggering. The market is primarily wholesale but retail visitors are welcome. Even a short walk through gives a sense of the economic engine that has made Surat one of India's fastest-growing cities.",
+    tips: [
+      { label: "Best Time", text: "Weekday mornings — most active and less crowded" },
+      { label: "Retail", text: "Retail purchases possible — ask at individual shops" },
+      { label: "Combine", text: "Pair with Surat Castle in the same morning" }
+    ],
+    photos: [
+      "assets/images/destinations/surat/tm1.jpg",
+      "assets/images/destinations/surat/tm2.webp",
+      "assets/images/destinations/surat/tm3.webp"
+    ]
+  },
+
+  "historic-port": {
+    badge: "Why Visit",
+    title: "Historic Port City",
+    rating: null, ratingCount: null,
+    hours: null,
+    desc: "At its peak in the 17th century, Surat was the most important port in the Mughal Empire — handling trade with Arabia, Persia, East Africa, and Europe, and serving as the departure point for Hajj pilgrimages to Mecca. The English, Dutch, and Portuguese all established trading factories here. That extraordinary layered history is visible in the fort, the old Dutch and English cemeteries, and the architectural character of the old city quarter.",
+    tips: [
+      { label: "Don't Miss", text: "English and Dutch cemeteries in the old city" },
+      { label: "Context", text: "Surat Castle museum covers this history in detail" },
+      { label: "Old Quarter", text: "Walk the lanes near Chowk Bazar after the fort" }
+    ],
+    photos: [
+      "assets/images/destinations/surat/hp1.jpg",
+      "assets/images/destinations/surat/hp2.jpg",
+      "assets/images/destinations/surat/hp3.jpg"
+    ]
+  },
+
+  "food-capital": {
+    badge: "Why Visit",
+    title: "Food Capital",
+    rating: null, ratingCount: null,
+    hours: null,
+    desc: "Surat is widely considered one of India's great food cities — a reputation built not on fine dining but on a street food culture that is hyper-local, deeply affordable, and impossible to replicate elsewhere. Locho, ghari, Surti undhiyu, ponk vada, and the city's famous snack lanes have been feeding residents for generations. Eating well here requires no planning — just walking slowly through the right neighborhoods.",
+    tips: [
+      { label: "Morning", text: "Locho and fafda-jalebi before 9 AM" },
+      { label: "Afternoon", text: "Khaudhra Gali from 5 PM for dosas and snacks" },
+      { label: "Sweet", text: "Ghari from a local mithai shop — a Surat original" }
+    ],
+    photos: [
+      "assets/images/destinations/surat/fc1.jpg",
+      "assets/images/destinations/surat/fc2.webp",
+      "assets/images/destinations/surat/fc3.png"
+    ]
+  },
+
+  "textile-diamonds": {
+    badge: "Why Visit",
+    title: "Textile and Diamonds",
+    rating: null, ratingCount: null,
+    hours: null,
+    desc: "Surat cuts and polishes approximately 90% of the world's diamonds and produces roughly 40% of India's textiles — making it one of the most economically significant cities in Asia relative to its size. The diamond industry, headquartered in the Varachha and Udhna areas, operates largely out of sight. The textile trade is more visible — in the wholesale markets, the fabric shops, and the embroidery workshops scattered across the city.",
+    tips: [
+      { label: "Textiles", text: "Millennium Textile Market for the full scale of it" },
+      { label: "Diamonds", text: "Surat Diamond Bourse is the world's largest office building" },
+      { label: "Context", text: "Surat Castle museum covers the city's trade history" }
+    ],
+    photos: [
+      "assets/images/destinations/surat/tm1.jpg",
+      "assets/images/destinations/surat/td2.webp",
+      "assets/images/destinations/surat/td3.webp"
+    ]
+  }
+
+};
+
+// ── Modal logic ──
+const backdrop = document.getElementById('modalBackdrop');
+const modal    = document.getElementById('modal');
+const closeBtn = document.getElementById('modalClose');
+
+function openModal(placeKey) {
+  const p = PLACES[placeKey];
+  if (!p) return;
+
+  const photosEl = document.getElementById('modalPhotos');
+  photosEl.innerHTML = p.photos.map((src, i) => `
+    <div class="modal-photo">
+      <img src="${src}" alt="${p.title} photo ${i+1}" loading="lazy"
+        onerror="this.parentElement.innerHTML='<div class=\'modal-photo-placeholder\'>🏛️</div>'">
+    </div>
+  `).join('');
+
+  document.getElementById('modalBadge').textContent = p.badge;
+  document.getElementById('modalTitle').textContent = p.title;
+
+  const meta = document.getElementById('modalMeta');
+  meta.innerHTML = '';
+  if (p.rating) meta.innerHTML += `<span>⭐ ${p.rating} (${p.ratingCount})</span>`;
+  if (p.hours)  meta.innerHTML += `<span>🕐 ${p.hours}</span>`;
+
+  document.getElementById('modalDesc').textContent = p.desc;
+
+  const mapBtnContainer = document.getElementById('modalMapBtnContainer');
+  if (p.lat && p.lng) {
+    const url = `map.html?lat=${p.lat}&lng=${p.lng}&name=${encodeURIComponent(p.title)}`;
+    const dirUrl = `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}`;
+    mapBtnContainer.innerHTML = `
+      <div style="display:flex; gap:1rem;">
+        <a href="${url}" target="_blank" style="display:inline-flex; align-items:center; gap:0.5rem; padding:0.6rem 1.2rem; background:var(--terracotta); color:var(--white); border-radius:8px; text-decoration:none; font-size:0.85rem; font-weight:600; transition:opacity 0.2s;" onmouseover="this.style.opacity=0.9" onmouseout="this.style.opacity=1">🗺️ View on Interactive Map</a>
+        <a href="${dirUrl}" target="_blank" style="display:inline-flex; align-items:center; gap:0.5rem; padding:0.6rem 1.2rem; background:var(--white); color:var(--terracotta); border:2px solid var(--terracotta); border-radius:8px; text-decoration:none; font-size:0.85rem; font-weight:700; transition:background 0.2s;" onmouseover="this.style.background='rgba(192,98,47,0.05)'" onmouseout="this.style.background='var(--white)'">📍 Get Directions</a>
+      </div>
+    `;
+  } else {
+    mapBtnContainer.innerHTML = '';
+  }
+
+  document.getElementById('modalTips').innerHTML = p.tips.map(t =>
+    `<div class="modal-tip"><strong>${t.label}</strong>${t.text}</div>`
+  ).join('');
+
+  backdrop.classList.add('active');
+  document.body.style.overflow = 'hidden';
+  modal.scrollTop = 0;
+}
+
+function closeModal() {
+  backdrop.classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+document.querySelectorAll('[data-place]').forEach(el => {
+  el.addEventListener('click', () => openModal(el.dataset.place));
+});
+
+closeBtn.addEventListener('click', closeModal);
+backdrop.addEventListener('click', e => { if (e.target === backdrop) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>

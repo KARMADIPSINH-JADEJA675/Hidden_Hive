@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Landmark Scanner | HiddenHive Gujarat</title>
+  <meta name="description" content="Identify Gujarat landmarks instantly with our AI Scanner. Upload a photo to discover history, context, and nearby hidden gems.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #eef4fa;
+      --surface: rgba(244,248,252,0.85);
+      --text: #132c49;
+      --muted: #526b87;
+      --accent: #ea8914;
+      --accent-soft: #f2b24e;
+      --line: rgba(16,51,88,0.14);
+      --shadow: 0 24px 70px rgba(7,32,60,0.14);
+      --green: #1a6e3e;
+      --green-soft: #d4eddf;
+      --terracotta: #c0622f;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Manrope", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(18,111,184,0.14), transparent 30%),
+        radial-gradient(circle at top right, rgba(234,137,20,0.10), transparent 28%),
+        linear-gradient(180deg, #f2f7fb 0%, #edf4f9 45%, #e8f0f6 100%);
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 5vw;
+      backdrop-filter: blur(18px);
+      background: rgba(242,247,251,0.82);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.6rem; font-weight: 700;
+      letter-spacing: 0.02em; color: var(--text);
+      text-decoration: none;
+    }
+    .brand span { color: var(--accent); }
+    .nav-back {
+      font-size: 0.85rem; font-weight: 600;
+      color: var(--muted); text-decoration: none;
+      display: flex; align-items: center; gap: 0.4rem;
+      transition: color 0.2s;
+    }
+    .nav-back:hover { color: var(--accent); }
+
+    /* ── HERO STRIP ── */
+    .scanner-hero {
+      padding: 3.5rem 5vw 2rem;
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(234,137,20,0.12);
+      border: 1px solid rgba(234,137,20,0.3);
+      color: var(--accent); border-radius: 99px;
+      padding: 0.3rem 0.9rem; font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .scanner-hero h1 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 700; line-height: 1.1;
+      color: var(--text);
+    }
+    .scanner-hero h1 em {
+      font-style: italic; color: var(--accent);
+    }
+    .scanner-hero p {
+      margin-top: 1rem; color: var(--muted);
+      font-size: 1rem; max-width: 600px; line-height: 1.7;
+    }
+
+    /* ── LAYOUT ── */
+    .scanner-layout {
+      max-width: 900px; margin: 0 auto;
+      padding: 0 5vw 5rem;
+      display: grid; gap: 2rem;
+    }
+
+    /* ── UPLOAD PANEL ── */
+    .upload-panel {
+      background: white; border-radius: 20px;
+      box-shadow: var(--shadow); overflow: hidden;
+      padding: 2.5rem; text-align: center;
+      border: 2px dashed rgba(16,51,88,0.2);
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    .upload-panel.dragover {
+      border-color: var(--accent);
+      background: rgba(234,137,20,0.03);
+    }
+    
+    .upload-icon {
+      font-size: 3rem; margin-bottom: 1rem; color: var(--accent);
+    }
+    .upload-title {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem;
+    }
+    .upload-desc { font-size: 0.9rem; color: var(--muted); margin-bottom: 1.5rem; }
+    
+    .file-input { display: none; }
+    .upload-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+      padding: 0.9rem 2rem;
+      background: linear-gradient(135deg, var(--text) 0%, #1e4a7a 100%);
+      color: white; border: none; border-radius: 12px;
+      font-family: "Manrope", sans-serif; font-size: 0.95rem; font-weight: 700;
+      cursor: pointer; transition: all 0.25s;
+    }
+    .upload-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(7,32,60,0.2); }
+
+    /* Preview State */
+    .preview-container { display: none; margin-top: 1.5rem; }
+    .preview-image { 
+      max-width: 100%; max-height: 300px; border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      margin-bottom: 1.5rem;
+    }
+    .scan-btn {
+      display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+      width: 100%; padding: 1rem;
+      background: linear-gradient(135deg, var(--accent) 0%, #d4760a 100%);
+      color: white; border: none; border-radius: 12px;
+      font-family: "Manrope", sans-serif; font-size: 1rem; font-weight: 700;
+      cursor: pointer; transition: all 0.25s;
+    }
+    .scan-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 30px rgba(234,137,20,0.35); }
+    .scan-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* ── RESULTS PANEL ── */
+    .results-panel { display: none; animation: slideUp 0.4s ease both; }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-card {
+      background: white; border-radius: 20px;
+      padding: 2.5rem; box-shadow: 0 4px 24px rgba(7,32,60,0.06);
+    }
+    .result-card h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 2rem; font-weight: 700; color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    .result-location { font-size: 0.9rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1.5rem; }
+    .result-history { font-size: 1rem; line-height: 1.7; color: var(--text); margin-bottom: 2rem; }
+    
+    .hidden-gems-title {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.4rem; font-weight: 700; margin-bottom: 1rem;
+      padding-top: 1.5rem; border-top: 1px solid var(--line);
+    }
+    .gem-list { display: flex; flex-direction: column; gap: 1rem; }
+    .gem-item {
+      background: #fafcff; border: 1px solid var(--line);
+      padding: 1rem 1.2rem; border-radius: 12px;
+    }
+    .gem-item h4 { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.3rem; }
+    .gem-item p { font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+
+    /* Loading state */
+    .loading-state {
+      display: none; padding: 3rem 0; text-align: center;
+    }
+    .loading-spinner {
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 3px solid var(--line); border-top-color: var(--accent);
+      animation: spin 0.9s linear infinite; margin: 0 auto 1.2rem;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-state h3 { font-family: "Cormorant Garamond", serif; font-size: 1.5rem; color: var(--text); }
+    
+    .error-msg { color: #c03030; font-size: 0.9rem; margin-top: 1rem; display: none; }
+
+    .site-footer {
+      text-align: center; padding: 2rem;
+      font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--line);
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <a href="index.html" class="brand">Hidden<span>Hive</span></a>
+  <a href="index.html" class="nav-back">← Back to Gujarat</a>
+</header>
+
+<section class="scanner-hero">
+  <div class="hero-badge">AI Vision Feature</div>
+  <h1>Identify Any <em>Landmark</em></h1>
+  <p>Upload a photo of a temple, palace, or natural wonder in Gujarat. Our AI will instantly recognize it, share its history, and suggest nearby hidden gems.</p>
+</section>
+
+<div class="scanner-layout">
+  
+  <div class="upload-panel" id="drop-zone">
+    <div id="upload-ui">
+      <div class="upload-icon">📸</div>
+      <h2 class="upload-title">Drop your photo here</h2>
+      <p class="upload-desc">Supports JPG, PNG, WEBP (Max 5MB)</p>
+      
+      <input type="file" id="file-input" class="file-input" accept="image/png, image/jpeg, image/webp" capture="environment">
+      <button class="upload-btn" onclick="document.getElementById('file-input').click()">
+        Choose Image
+      </button>
+    </div>
+
+    <div class="preview-container" id="preview-container">
+      <img id="image-preview" class="preview-image" src="" alt="Preview">
+      <button class="scan-btn" id="scan-btn" onclick="scanImage()">
+        ✦ Scan Landmark
+      </button>
+      <button onclick="resetUpload()" style="margin-top:1rem;background:none;border:none;color:var(--muted);font-size:0.85rem;cursor:pointer;text-decoration:underline;">Choose different image</button>
+      <p id="error-msg" class="error-msg"></p>
+    </div>
+
+    <div class="loading-state" id="loading-state">
+      <div class="loading-spinner"></div>
+      <h3>Analyzing image...</h3>
+      <p style="color:var(--muted);font-size:0.85rem;margin-top:0.4rem;">Searching through Gujarat's history</p>
+    </div>
+  </div>
+
+  <div class="results-panel" id="results-panel">
+    <!-- Results injected here -->
+  </div>
+
+</div>
+
+<footer class="site-footer">
+  <p>HiddenHive &mdash; Gujarat Travel Guide &nbsp;·&nbsp; AI Scanner powered by Gemini 1.5 Flash</p>
+</footer>
+
+<script>
+  // Hardcoded API Key from previous steps
+  const apiKey = "AIzaSyC2a2KfS1ez9tVANQ1SNUX0aJvB08_r2OU";
+
+  const dropZone = document.getElementById("drop-zone");
+  const fileInput = document.getElementById("file-input");
+  const uploadUi = document.getElementById("upload-ui");
+  const previewContainer = document.getElementById("preview-container");
+  const imagePreview = document.getElementById("image-preview");
+  const scanBtn = document.getElementById("scan-btn");
+  const loadingState = document.getElementById("loading-state");
+  const resultsPanel = document.getElementById("results-panel");
+  const errorMsg = document.getElementById("error-msg");
+
+  let currentFile = null;
+  let base64Data = null;
+  let mimeType = null;
+
+  // Drag & Drop Handlers
+  dropZone.addEventListener("dragover", e => { e.preventDefault(); dropZone.classList.add("dragover"); });
+  dropZone.addEventListener("dragleave", e => { e.preventDefault(); dropZone.classList.remove("dragover"); });
+  dropZone.addEventListener("drop", e => {
+    e.preventDefault(); dropZone.classList.remove("dragover");
+    if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+      handleFile(e.dataTransfer.files[0]);
+    }
+  });
+
+  fileInput.addEventListener("change", e => {
+    if (e.target.files && e.target.files[0]) handleFile(e.target.files[0]);
+  });
+
+  function handleFile(file) {
+    if (!file.type.startsWith("image/")) {
+      alert("Please upload an image file.");
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      alert("File size exceeds 5MB limit.");
+      return;
+    }
+
+    currentFile = file;
+    mimeType = file.type;
+
+    const reader = new FileReader();
+    reader.onload = e => {
+      // preview
+      imagePreview.src = e.target.result;
+      
+      // extract raw base64 (remove data:image/jpeg;base64,)
+      base64Data = e.target.result.split(',')[1];
+
+      uploadUi.style.display = "none";
+      previewContainer.style.display = "block";
+      resultsPanel.style.display = "none";
+      errorMsg.style.display = "none";
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function resetUpload() {
+    currentFile = null;
+    base64Data = null;
+    uploadUi.style.display = "block";
+    previewContainer.style.display = "none";
+    resultsPanel.style.display = "none";
+    fileInput.value = "";
+  }
+
+  async function scanImage() {
+    if (!base64Data) return;
+
+    scanBtn.disabled = true;
+    previewContainer.style.display = "none";
+    loadingState.style.display = "block";
+    errorMsg.style.display = "none";
+
+    const prompt = `You are an expert Gujarat tourism guide. Carefully analyze this image.
+1. Identify the exact landmark, monument, or natural site in Gujarat, India.
+2. If you are less than 90% confident, if the image is too generic, or if it is not in Gujarat, you MUST set "name" to "Unrecognized Location" and provide an explanation in "history".
+3. Respond ONLY with valid JSON in this exact structure:
+{
+  "name": "Name of Landmark or 'Unrecognized Location'",
+  "location": "City/Region (or 'Unknown')",
+  "lat": 23.1668,
+  "lng": 72.5800,
+  "history": "A 2-3 paragraph fascinating historical summary, or an explanation of why you can't identify it.",
+  "hidden_gems": [
+    { "name": "Nearby Gem 1", "description": "1 sentence why to visit." },
+    { "name": "Nearby Gem 2", "description": "1 sentence why to visit." }
+  ]
+}
+Note: For lat and lng, provide approximate numerical coordinates if identified, otherwise null.`;
+
+    try {
+      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{
+            parts: [
+              { text: prompt },
+              { inlineData: { mimeType: mimeType, data: base64Data } }
+            ]
+          }]
+        })
+      });
+
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error?.message || "API Error");
+
+      const raw = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
+      
+      // Parse JSON
+      let clean = raw.replace(/```(?:json)?/gi, "").replace(/```/g, "").trim();
+      const firstBrace = clean.indexOf('{');
+      const lastBrace = clean.lastIndexOf('}');
+      if (firstBrace !== -1 && lastBrace !== -1) {
+        clean = clean.substring(firstBrace, lastBrace + 1);
+      }
+      
+      const result = JSON.parse(clean);
+
+      // Render
+      const mapBtnHtml = (result.lat && result.lng) 
+        ? `<div style="display:flex; gap:1rem; margin-top:0.5rem; margin-bottom:1.5rem;">
+             <a href="map.html?lat=${result.lat}&lng=${result.lng}&name=${encodeURIComponent(result.name)}" target="_blank" style="display:inline-flex; align-items:center; gap:0.5rem; padding:0.6rem 1.2rem; background:var(--terracotta); color:white; border-radius:8px; text-decoration:none; font-size:0.9rem; font-weight:700; transition:opacity 0.2s;" onmouseover="this.style.opacity=0.9" onmouseout="this.style.opacity=1">🗺️ View on Interactive Map</a>
+             <a href="https://www.google.com/maps/dir/?api=1&destination=${result.lat},${result.lng}" target="_blank" style="display:inline-flex; align-items:center; gap:0.5rem; padding:0.6rem 1.2rem; background:white; color:var(--terracotta); border:2px solid var(--terracotta); border-radius:8px; text-decoration:none; font-size:0.9rem; font-weight:700; transition:background 0.2s;" onmouseover="this.style.background='rgba(192,98,47,0.05)'" onmouseout="this.style.background='white'">📍 Get Directions</a>
+           </div>`
+        : '';
+
+      resultsPanel.innerHTML = `
+        <div class="result-card">
+          <h2>${result.name}</h2>
+          <p class="result-location">📍 ${result.location}</p>
+          ${mapBtnHtml}
+          <div class="result-history">${result.history.replace(/\\n/g, '<br><br>')}</div>
+          
+          ${result.hidden_gems && result.hidden_gems.length > 0 ? `
+            <h3 class="hidden-gems-title">✦ Nearby Hidden Gems</h3>
+            <div class="gem-list">
+              ${result.hidden_gems.map(g => `
+                <div class="gem-item">
+                  <h4>${g.name}</h4>
+                  <p>${g.description}</p>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+        </div>
+      `;
+
+      loadingState.style.display = "none";
+      resultsPanel.style.display = "block";
+      
+      // We keep preview hidden so the page focuses on results, 
+      // but let's add a "Scan Another" button
+      const scanAnother = document.createElement('button');
+      scanAnother.textContent = "← Scan Another Image";
+      scanAnother.style.cssText = "margin-top:2rem;background:none;border:none;color:var(--accent);font-weight:700;cursor:pointer;";
+      scanAnother.onclick = resetUpload;
+      resultsPanel.appendChild(scanAnother);
+
+    } catch (err) {
+      console.error(err);
+      loadingState.style.display = "none";
+      previewContainer.style.display = "block";
+      errorMsg.textContent = "Error analyzing image: " + err.message;
+      errorMsg.style.display = "block";
+    } finally {
+      scanBtn.disabled = false;
+    }
+  }
+</script>
+</body>
+</html>

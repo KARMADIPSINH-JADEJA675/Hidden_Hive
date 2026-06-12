@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Map | HiddenHive Gujarat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+  
+  <style>
+    :root {
+      --bg: #eef4fa;
+      --text: #132c49;
+      --muted: #526b87;
+      --accent: #ea8914;
+      --line: rgba(16,51,88,0.14);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Manrope", sans-serif; color: var(--text); display: flex; flex-direction: column; height: 100vh; margin: 0; }
+    
+    /* Header */
+    .site-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 5vw; background: white; border-bottom: 1px solid var(--line);
+      z-index: 1000; position: relative;
+    }
+    .brand { font-family: "Cormorant Garamond", serif; font-size: 1.6rem; font-weight: 700; color: var(--text); text-decoration: none; }
+    .brand span { color: var(--accent); }
+    .nav-back { font-size: 0.85rem; font-weight: 600; color: var(--muted); text-decoration: none; }
+    
+    /* Map Container */
+    #map { flex: 1; width: 100%; background: #eef4fa; z-index: 1; }
+    
+    /* Custom Popup Styles */
+    .leaflet-popup-content-wrapper { border-radius: 12px; padding: 0; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.15); }
+    .leaflet-popup-content { margin: 0; min-width: 240px; }
+    .popup-header { background: linear-gradient(135deg, var(--text) 0%, #1e4a7a 100%); color: white; padding: 1rem; }
+    .popup-title { font-family: "Cormorant Garamond", serif; font-size: 1.3rem; font-weight: 700; margin: 0; }
+    .popup-category { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.8; margin-top: 0.2rem; }
+    .popup-body { padding: 1rem; }
+    .popup-desc { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; line-height: 1.5; }
+    .popup-city { font-size: 0.8rem; font-weight: 700; color: var(--accent); }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <a href="index.html" class="brand">Hidden<span>Hive</span></a>
+  <a href="index.html" class="nav-back">← Back to Gujarat</a>
+</header>
+
+<div id="map"></div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+  // Read URL parameters for single-location view
+  const urlParams = new URLSearchParams(window.location.search);
+  const searchLat = urlParams.get('lat');
+  const searchLng = urlParams.get('lng');
+  const searchName = urlParams.get('name') || "Selected Location";
+
+  // Initialize the map. Center on Gujarat by default, or specific location if provided.
+  const initialZoom = searchLat && searchLng ? 15 : 7;
+  const initialCenter = searchLat && searchLng ? [parseFloat(searchLat), parseFloat(searchLng)] : [22.2587, 71.1924];
+  const map = L.map('map').setView(initialCenter, initialZoom);
+
+  // Add the base map tiles (OpenStreetMap)
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+    attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+    subdomains: 'abcd',
+    maxZoom: 20
+  }).addTo(map);
+
+  // Custom Icon
+  const customIcon = L.icon({
+    iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-orange.png',
+    shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
+    iconSize: [25, 41],
+    iconAnchor: [12, 41],
+    popupAnchor: [1, -34],
+    shadowSize: [41, 41]
+  });
+
+  // Fetch approved places from our Node.js API
+  async function loadMapMarkers() {
+    try {
+      const response = await fetch('http://localhost:3000/api/places');
+      if (!response.ok) throw new Error('Failed to fetch places');
+      
+      const places = await response.json();
+      
+      places.forEach(place => {
+        // Ensure lat/lng exist
+        if (place.lat && place.lng) {
+          const marker = L.marker([place.lat, place.lng], { icon: customIcon }).addTo(map);
+          
+          const popupContent = `
+            <div class="popup-header">
+              <h3 class="popup-title">${place.name}</h3>
+              <div class="popup-category">${place.category || 'Destination'}</div>
+            </div>
+            <div class="popup-body">
+              <p class="popup-desc">${place.description.substring(0, 100)}${place.description.length > 100 ? '...' : ''}</p>
+              <div class="popup-city">📍 ${place.city}</div>
+            </div>
+          `;
+          
+          marker.bindPopup(popupContent);
+        }
+      });
+      
+      console.log(`Loaded ${places.length} markers.`);
+    } catch (err) {
+      console.error('Error loading markers:', err);
+      // Fallback if API is down: just show a hardcoded marker for demo
+      L.marker([21.8380, 73.7191], { icon: customIcon }).addTo(map)
+        .bindPopup('<b>Statue of Unity</b><br>API Connection Failed.');
+    }
+  }
+
+  // Logic: If user searched for a specific place, just show that one marker.
+  if (searchLat && searchLng) {
+    const marker = L.marker(initialCenter, { icon: customIcon }).addTo(map);
+    marker.bindPopup(`
+      <div class="popup-header">
+        <h3 class="popup-title">${searchName}</h3>
+      </div>
+    `).openPopup();
+  } else {
+    // Otherwise load everything from the DB
+    loadMapMarkers();
+  }
+</script>
+</body>
+</html>

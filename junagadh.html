@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Junagadh | Beyond Gujarat</title>
+  <meta name="description" content="Explore Junagadh through ancient forts, rock-cut caves, mausoleums, wildlife, and a practical city visit guide.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --sand: #f5ede0;
+      --warm: #e8d5b7;
+      --terracotta: #c0622f;
+      --terracotta-dark: #9b4a1f;
+      --forest: #2d5016;
+      --gold: #b8860b;
+      --ink: #1a1208;
+      --muted: #6b5a3e;
+      --white: #fdfaf5;
+      --card-bg: #fffdf8;
+      --shadow: 0 4px 24px rgba(26,18,8,0.10);
+      --shadow-lg: 0 12px 48px rgba(26,18,8,0.18);
+      --radius: 12px;
+    }
+
+    body {
+      font-family: 'Manrope', sans-serif;
+      background: var(--sand);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    /* ── HEADER ── */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem;
+      height: 60px;
+      background: rgba(245,237,224,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--warm);
+    }
+    .brand { font-family: 'Great Vibes', cursive; font-size: 1.8rem; color: var(--terracotta); text-decoration: none; }
+    .site-nav a { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.05em; color: var(--muted); text-decoration: none; margin-left: 1.5rem; text-transform: uppercase; transition: color 0.2s; }
+    .site-nav a:hover { color: var(--terracotta); }
+
+    /* ── HERO ── */
+    .city-hero { padding: 2rem; }
+    .city-hero-card {
+      position: relative; border-radius: 20px; overflow: hidden;
+      height: 420px;
+      background: linear-gradient(135deg, #3d2b1f 0%, #7a4a2a 40%, #c0622f 100%);
+      display: flex; align-items: flex-end;
+    }
+    .city-hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(26,18,8,0.75) 0%, transparent 60%);
+    }
+    .city-hero-copy { position: relative; z-index: 1; padding: 2.5rem; color: var(--white); }
+    .city-hero-copy h1 { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; font-weight: 700; line-height: 1; margin: 0.3rem 0 0.8rem; }
+    .city-hero-copy p { font-size: 0.95rem; max-width: 520px; opacity: 0.88; }
+    .city-page-kicker { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #f4b97a; }
+
+    /* ── SECTIONS ── */
+    .section-shell { max-width: 1100px; margin: 0 auto; padding: 0 2rem 3rem; }
+    .city-page-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; margin-bottom: 2rem; }
+    .city-page-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 0.4rem; }
+    .city-page-intro h2, .city-page-heading h2 { font-family: 'Cormorant Garamond', serif; font-size: 2.1rem; font-weight: 700; color: var(--ink); line-height: 1.15; }
+    .city-page-intro > p { font-size: 0.95rem; color: var(--muted); padding-top: 1.8rem; }
+    .city-page-heading { margin-bottom: 1.5rem; }
+
+    /* ── GRIDS ── */
+    .city-page-grid { display: grid; gap: 1.2rem; }
+    .city-page-grid-three { grid-template-columns: repeat(3, 1fr); }
+    .city-page-grid-two { grid-template-columns: 1fr 1fr; }
+
+    /* ── CARDS (clickable) ── */
+    .city-page-card {
+      background: var(--card-bg);
+      border: 1px solid var(--warm);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.5rem;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .city-page-card::after {
+      content: '→';
+      position: absolute; right: 1.2rem; bottom: 1rem;
+      font-size: 1rem; color: var(--terracotta); opacity: 0;
+      transition: opacity 0.2s, right 0.2s;
+    }
+    .city-page-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: var(--terracotta); }
+    .city-page-card:hover::after { opacity: 1; right: 1rem; }
+    .city-page-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--ink); }
+    .city-page-card p { font-size: 0.875rem; color: var(--muted); line-height: 1.6; }
+
+    /* Feature card */
+    .city-page-feature {
+      background: linear-gradient(135deg, #3d2b1f, #7a4a2a);
+      border-radius: var(--radius);
+      min-height: 280px;
+      display: flex; align-items: flex-end;
+      position: relative; overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .city-page-feature:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+    .city-page-feature-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(26,18,8,0.8) 0%, transparent 55%); }
+    .city-page-feature-copy { position: relative; z-index: 1; padding: 1.8rem; color: var(--white); }
+    .city-page-feature-copy h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .city-page-feature-copy p { font-size: 0.85rem; opacity: 0.88; }
+
+    .city-page-list { display: flex; flex-direction: column; gap: 1rem; }
+
+    /* ── FOOTER ── */
+    .site-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 2rem;
+      border-top: 1px solid var(--warm);
+      font-size: 0.85rem; color: var(--muted);
+    }
+    .footer-links a { color: var(--muted); text-decoration: none; margin-left: 1.2rem; }
+    .footer-links a:hover { color: var(--terracotta); }
+
+    /* ══════════════════════════════════════
+       MODAL SYSTEM
+    ══════════════════════════════════════ */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 1000;
+      background: rgba(26,18,8,0.65);
+      backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 1.5rem;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .modal-backdrop.active { opacity: 1; pointer-events: all; }
+
+    .modal {
+      background: var(--white);
+      border-radius: 20px;
+      width: 100%; max-width: 820px;
+      max-height: 90vh;
+      overflow-y: auto;
+      transform: translateY(28px) scale(0.97);
+      transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+      box-shadow: var(--shadow-lg);
+    }
+    .modal-backdrop.active .modal { transform: translateY(0) scale(1); }
+
+    .modal-close {
+      position: absolute; top: 1.1rem; right: 1.2rem;
+      background: rgba(26,18,8,0.12); border: none; border-radius: 50%;
+      width: 36px; height: 36px; cursor: pointer;
+      font-size: 1.1rem; color: var(--ink);
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+      z-index: 10;
+    }
+    .modal-close:hover { background: rgba(26,18,8,0.2); }
+
+    .modal-inner { position: relative; }
+
+    /* Photo strip */
+    .modal-photos {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      grid-template-rows: 180px 180px;
+      gap: 4px;
+      border-radius: 20px 20px 0 0;
+      overflow: hidden;
+    }
+    .modal-photo {
+      overflow: hidden; background: #c0a882;
+      position: relative;
+    }
+    .modal-photo:first-child {
+      grid-row: 1 / 3;
+    }
+    .modal-photo img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s;
+    }
+    .modal-photo:hover img { transform: scale(1.04); }
+    .modal-photo-placeholder {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.5rem; opacity: 0.3;
+    }
+
+    /* Modal body */
+    .modal-body { padding: 1.8rem 2rem 2rem; }
+
+    .modal-badge {
+      display: inline-block;
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--terracotta);
+      background: rgba(192,98,47,0.1);
+      border-radius: 20px; padding: 0.25rem 0.75rem;
+      margin-bottom: 0.7rem;
+    }
+    .modal-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; font-weight: 700;
+      color: var(--ink); margin-bottom: 0.6rem; line-height: 1.15;
+    }
+    .modal-meta {
+      display: flex; flex-wrap: wrap; gap: 0.8rem;
+      margin-bottom: 1rem; font-size: 0.8rem; color: var(--muted);
+    }
+    .modal-meta span { display: flex; align-items: center; gap: 0.3rem; }
+    .modal-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.5rem; }
+
+    /* Map */
+    .modal-map-wrap {
+      border-radius: 12px; overflow: hidden;
+      border: 1px solid var(--warm);
+      height: 240px;
+      position: relative;
+    }
+    .modal-map-wrap iframe {
+      width: 100%; height: 100%; border: none; display: block;
+    }
+    .modal-map-label {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    /* Tips strip */
+    .modal-tips {
+      display: flex; gap: 0.8rem; flex-wrap: wrap;
+      margin-top: 1.2rem;
+    }
+    .modal-tip {
+      background: var(--sand);
+      border-radius: 8px; padding: 0.6rem 0.9rem;
+      font-size: 0.78rem; color: var(--muted);
+      flex: 1; min-width: 140px;
+    }
+    .modal-tip strong { display: block; color: var(--ink); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.2rem; }
+
+    /* Scrollbar */
+    .modal::-webkit-scrollbar { width: 5px; }
+    .modal::-webkit-scrollbar-track { background: transparent; }
+    .modal::-webkit-scrollbar-thumb { background: var(--warm); border-radius: 99px; }
+
+    @media (max-width: 700px) {
+      .city-page-grid-three { grid-template-columns: 1fr; }
+      .city-page-grid-two { grid-template-columns: 1fr; }
+      .city-page-intro { grid-template-columns: 1fr; }
+      .modal-photos { grid-template-columns: 1fr; grid-template-rows: 200px 120px 120px; }
+      .modal-photo:first-child { grid-row: 1 / 2; }
+      .modal-body { padding: 1.2rem; }
+      .modal-title { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body class="city-page">
+
+  <header class="site-header">
+    <a class="brand" href="index.html#home">HiddenHive</a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="index.html#destinations">Destinations</a>
+      <a href="index.html#cities">Cities</a>
+      <a href="index.html#explore">Explore</a>
+      <a href="index.html#hidden-gems">Hidden Gems</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="city-hero section-shell">
+  <div class="city-hero-card" style="background-image: url('assets/images/cities/junagadh.jpeg'); background-size: cover; background-position: center;">
+    <div class="city-hero-overlay"></div>
+    <div class="city-hero-copy">
+      <p class="city-page-kicker">City Guide</p>
+      <h1>Junagadh</h1>
+      <p>Discover ancient forts, rock-cut Buddhist caves, ornate mausoleums, and the gateway to Gir — a city with 2,300 years of layered history still very much on the surface.</p>
+    </div>
+  </div>
+</section>
+    <section class="city-page-section section-shell">
+      <div class="city-page-intro">
+        <div>
+          <p class="city-page-label">Why Visit</p>
+          <h2>Why Junagadh stands out</h2>
+        </div>
+        <p>Junagadh rewards travelers who go beyond the obvious. Ancient fort ruins, Nawabi-era mausoleums, Buddhist cave networks, and one of India's oldest zoos make it a city that surprises even those who think they know Gujarat well.</p>
+      </div>
+<div class="city-page-grid city-page-grid-three">
+        <article class="city-page-card" data-place="ancient-layers">
+          <h3>Ancient Layers</h3>
+          <p>From Ashokan edicts to Buddhist caves to Nawabi mausoleums, Junagadh holds more civilisational depth than almost any other Gujarat city.</p>
+        </article>
+        <article class="city-page-card" data-place="wildlife">
+          <h3>Wildlife Proximity</h3>
+          <p>Sakkarbaug Zoo's Asiatic lion conservation program and the city's position as the base for Gir National Park make it essential for wildlife travelers.</p>
+        </article>
+        <article class="city-page-card" data-place="less-visited">
+          <h3>Less Visited</h3>
+          <p>Junagadh sees far fewer tourists than Ahmedabad or Vadodara, which means quieter sites, more personal interactions, and a more local travel experience.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="city-page-section section-shell">
+      <div class="city-page-heading">
+        <p class="city-page-label">Top Attractions</p>
+        <h2>Famous places to start with</h2>
+      </div>
+
+      <div class="city-page-grid city-page-grid-two">
+    <article class="city-page-feature" data-place="uparkot"
+    style="background-image: url('assets/images/destinations/junagadh/uf1.jpg'); background-size: cover; background-position: center;">
+    <div class="city-page-feature-overlay"></div>
+    <div class="city-page-feature-copy">
+      <h3>Uparkot Fort</h3>
+      <p>Restored with a ₹74 crore project and reopened in 2023 — 2,300 years of history above the city.</p>
+    </div>
+    </article>
+        </article>
+        <div class="city-page-list">
+          <article class="city-page-card" data-place="mahabat">
+            <h3>Mahabat Maqbara</h3>
+            <p>A 19th-century mausoleum blending Indo-Islamic, Gothic, and European styles — ornate silver doors, spiral minarets, and intricate stone carvings that look best lit up at dusk.</p>
+          </article>
+          <article class="city-page-card" data-place="sakkarbaug">
+            <h3>Sakkarbaug Zoological Park</h3>
+            <p>One of India's oldest and most respected zoos, established 1863, and the country's primary conservation centre for the purebred Asiatic lion.</p>
+          </article>
+          <article class="city-page-card" data-place="navghan">
+            <h3>Navghan Kuvo</h3>
+            <p>An 11th-century stepwell cut 52 metres straight into solid rock inside Uparkot Fort — one of the oldest stepwells in India.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="city-page-section section-shell">
+      <div class="city-page-heading">
+        <p class="city-page-label">Hidden Gems Nearby</p>
+        <h2>Underrated experiences around Junagadh</h2>
+      </div>
+
+      <div class="city-page-grid city-page-grid-three">
+        <article class="city-page-card" data-place="khapara">
+          <h3>Khapara Kodiya Caves</h3>
+          <p>2,000-year-old rock-cut monk quarters near Uparkot, carved from living stone with interconnected waterways and ventilation systems that still impress engineers today.</p>
+        </article>
+        <article class="city-page-card" data-place="baba-pyare">
+          <h3>Baba Pyare Caves</h3>
+          <p>A lesser-visited Buddhist cave group 500 metres from Uparkot with artwork from both Buddhist and Jain traditions. Rarely crowded and best for travelers who want to slow down.</p>
+        </article>
+        <article class="city-page-card" data-place="girnar">
+          <h3>Mount Girnar Sunrise</h3>
+          <p>The pilgrimage climb to Girnar's peak temples starts before dawn — a completely different and more personal experience than the standard day-visit most travelers settle for.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="city-page-section section-shell">
+      <div class="city-page-heading">
+        <p class="city-page-label">Best Experiences</p>
+        <h2>How to enjoy Junagadh better</h2>
+      </div>
+
+      <div class="city-page-grid city-page-grid-two">
+        <article class="city-page-card" data-place="uparkot">
+          <h3>Fort Morning</h3>
+          <p>Arrive at Uparkot Fort when it opens at 8 AM — the light is better, it is cooler, and the fort feels most peaceful before tour groups arrive. A guide from the entry counter is worth hiring.</p>
+        </article>
+        <article class="city-page-card" data-place="mahabat">
+          <h3>Mausoleum at Dusk</h3>
+          <p>Time your Mahabat Maqbara visit for the half-hour before and after sunset, when floodlights begin to illuminate the minarets and the site shifts from historical to genuinely spectacular.</p>
+        </article>
+        <article class="city-page-card" data-place="sakkarbaug">
+          <h3>Zoo and Safari</h3>
+          <p>Visit Sakkarbaug in the morning session — the zoo closes midday from 12 to 3 PM — and book the jeep safari zone in advance if Asiatic lions are the main draw.</p>
+        </article>
+        <article class="city-page-card" data-place="girnar">
+          <h3>Gir Day Trip</h3>
+          <p>Pair Junagadh with an overnight stay at Gir National Park, about 65 km away, if spotting wild Asiatic lions is on the itinerary. Safari permits book out fast in peak season.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="city-page-section section-shell">
+      <div class="city-page-heading">
+        <p class="city-page-label">Plan Your Visit</p>
+        <h2>Quick planning notes</h2>
+      </div>
+
+      <div class="city-page-grid city-page-grid-three">
+        <article class="city-page-card">
+          <h3>Best Time</h3>
+          <p>October to February is ideal for fort and cave exploration on foot. Avoid May and June for outdoor walking, though the Gir safari season runs October to June.</p>
+        </article>
+        <article class="city-page-card">
+          <h3>How To Reach</h3>
+          <p>Junagadh is well connected by rail from Ahmedabad and Rajkot. The nearest airport is Rajkot, about 100 km away, with regular bus and taxi links.</p>
+        </article>
+        <article class="city-page-card">
+          <h3>Trip Duration</h3>
+          <p>Allocate 1 to 2 days for the city itself and add another day if combining with a Gir National Park safari or a Girnar climb.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <strong>HiddenHive</strong>
+      <p>Built to help travelers discover both the famous and the forgotten corners of Gujarat.</p>
+    </div>
+    <div class="footer-links">
+      <a href="index.html#home">Home</a>
+      <a href="index.html#cities">Cities</a>
+      <a href="index.html#hidden-gems">Hidden Gems</a>
+    </div>
+  </footer>
+
+  <!-- ══ MODAL ══ -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal" id="modal">
+      <div class="modal-inner">
+        <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+        <div class="modal-photos" id="modalPhotos"></div>
+        <div class="modal-body">
+          <div class="modal-badge" id="modalBadge"></div>
+          <h2 class="modal-title" id="modalTitle"></h2>
+          <div class="modal-meta" id="modalMeta"></div>
+          <p class="modal-desc" id="modalDesc"></p>
+          <div id="modalMapBtnContainer" style="margin-bottom: 1.5rem;"></div>
+          <div class="modal-map-label">📍 Location on Map</div>
+          <div class="modal-map-wrap">
+            <iframe id="modalMap" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" title="Map"></iframe>
+          </div>
+          <div class="modal-tips" id="modalTips"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+// ── Place data ──
+const PLACES = {
+  "uparkot": {
+    badge: "Top Attraction",
+    title: "Uparkot Fort",
+    rating: "4.3 ★",
+    ratingCount: "10,500+ reviews",
+    hours: "8:00 AM – 4:00 PM daily",
+    desc: "Restored with a ₹74 crore government project and reopened in late 2023, Uparkot Fort is a 2,300-year-old citadel that rises dramatically above Junagadh city. Its 20-metre walls, triple-arched gateways, ancient Buddhist caves, and panoramic views of Mount Girnar make it the essential first stop in any Junagadh itinerary. Entry is ₹100 per person; guides available at the counter for ₹400–500.",
+    lat: 21.5258099, lng: 70.4704295,
+    placeId: "ChIJZ2JSMYQBWDkRX1GwIhq4xEE",
+    tips: [
+      { label: "Best Time", text: "Arrive at 8 AM for cooler weather and golden light" },
+      { label: "Entry Fee", text: "₹100 per person + ₹100 refundable band deposit" },
+      { label: "Pro Tip", text: "Hire a guide at the counter — worth every rupee" }
+    ],
+    photos: [
+      "assets/images/destinations/junagadh/j1.jpg",
+      "assets/images/destinations/junagadh/j2.jpg",
+      "assets/images/destinations/junagadh/j3.jpeg"
+    ]
+  },
+  "mahabat": {
+    badge: "Heritage",
+    title: "Mahabat Maqbara",
+    rating: "4.4 ★",
+    ratingCount: "4,300+ reviews",
+    hours: "7:00 AM – 9:00 PM daily",
+    desc: "Built between 1878 and 1892 for Nawab Mahabat Khan II, this mausoleum is one of India's most ornate 19th-century monuments. Its extraordinary fusion of Indo-Islamic, Gothic, and European Baroque styles produces silver-decorated doors, spiral staircases around four tall minarets, and intricate lattice stonework. Visit at dusk when floodlights transform it into something genuinely spectacular.",
+    lat: 21.5275733, lng: 70.4599927,
+    placeId: "ChIJ78IoMooBWDkRnXzC0Y7fwg4",
+    tips: [
+      { label: "Best Time", text: "Half hour before sunset — floodlights begin at dusk" },
+      { label: "Entry Fee", text: "₹20 per person" },
+      { label: "Note", text: "Remove footwear before entering the maqbara" }
+    ],
+    photos: [
+      "assets/images/destinations/junagadh/mm1.jpg",
+      "assets/images/destinations/junagadh/mm2.jpg",
+      "assets/images/destinations/junagadh/mm3.jpg"
+    ]
+  },
+  "sakkarbaug": {
+    badge: "Wildlife",
+    title: "Sakkarbaug Zoological Park",
+    rating: "4.3 ★",
+    ratingCount: "16,000+ reviews",
+    hours: "8:00 AM – 4:30 PM (Closed Wednesdays)",
+    desc: "Established in 1863, Sakkarbaug is one of India's oldest zoos and the country's most important conservation centre for the purebred Asiatic lion. The grounds are clean, spacious, and well-maintained. Besides lions, visitors encounter tigers, leopards, crocodiles, and a wide variety of birds. The jeep safari zone is the highlight — book in advance during peak season.",
+    lat: 21.5418892, lng: 70.46462749999999,
+    placeId: "ChIJSwqYzjoCWDkRCb01wdWoKPQ",
+    tips: [
+      { label: "Timings", text: "Zoo closes 12–3 PM midday; visit morning session" },
+      { label: "Safari", text: "Book jeep safari in advance — it fills up fast" },
+      { label: "Closed", text: "Wednesdays — plan around this" }
+    ],
+    photos: [
+      "https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=800&q=80",
+      "assets/images/destinations/junagadh/sz1.webp",
+      "https://images.unsplash.com/photo-1561731216-c3a4d99437d5?w=400&q=80"
+    ]
+  },
+  "navghan": {
+    badge: "Ancient Wonder",
+    title: "Navghan Kuvo Stepwell",
+    rating: "4.4 ★",
+    ratingCount: "600+ reviews",
+    hours: "9:00 AM – 6:00 PM daily",
+    desc: "Inside Uparkot Fort lies one of India's most remarkable feats of ancient water engineering — a circular shaft cut 52 metres straight into solid rock during the 11th century, built during the Chudasama dynasty. Unlike typical stepwells built from masonry, Navghan Kuvo is a monolithic structure entirely hewn from natural rock. The spiral staircase descending into the cool depths is a striking experience.",
+    lat: 21.5238238, lng: 70.4714497,
+    placeId: "ChIJST_fQYQBWDkR-EeiCjggFKY",
+    tips: [
+      { label: "Location", text: "Inside Uparkot Fort — covered by fort entry ticket" },
+      { label: "Experience", text: "Temperature drops noticeably as you descend" },
+      { label: "Photography", text: "Great natural light shafts mid-morning" }
+    ],
+    photos: [
+      "assets/images/destinations/junagadh/NK1.jpg",
+      "assets/images/destinations/junagadh/nk2.jpg",
+      "assets/images/destinations/junagadh/nk3.jpg"
+    ]
+  },
+  "khapara": {
+    badge: "Hidden Gem",
+    title: "Khapara Kodiya Caves",
+    rating: "4.3 ★",
+    ratingCount: "500+ reviews",
+    hours: "Daylight hours",
+    desc: "Over 2,000 years old and often overlooked, the Khapara Kodiya Caves are rock-cut monk quarters carved directly from living stone near Uparkot Fort. The interconnected waterways and ventilation systems built into the caves by ancient craftspeople are sophisticated enough to impress modern engineers. Quiet, uncrowded, and genuinely atmospheric — ideal for travelers who want depth over spectacle.",
+    lat: 21.5296527, lng: 70.46812609999999,
+    placeId: "ChIJ97CyglEBWDkRuCa1Y8zZiCI",
+    tips: [
+      { label: "Crowd Level", text: "Very quiet — you may have it to yourself" },
+      { label: "Access", text: "Near Fuliya Hanuman Temple, north of Uparkot" },
+      { label: "Tip", text: "Scan the QR codes on-site for detailed history" }
+    ],
+    photos: [
+      "assets/images/destinations/junagadh/kk1.jpg",
+      "assets/images/destinations/junagadh/kk2.jpg",
+      "assets/images/destinations/junagadh/kk3.webp"
+    ]
+  },
+  "baba-pyare": {
+    badge: "Hidden Gem",
+    title: "Baba Pyare Caves",
+    rating: "4.3 ★",
+    ratingCount: "196 reviews",
+    hours: "8:00 AM – 6:00 PM daily",
+    desc: "Just 500 metres from Uparkot Fort, the Baba Pyare Caves form part of the Junagadh Buddhist Cave Groups. Arranged in three lines, these ancient man-made caverns contain artworks from both Buddhist and Jain traditions — a rare dual-faith heritage site. Rarely crowded and perfect for anyone wanting to sit quietly and absorb the atmosphere without a tour group nearby.",
+    lat: 21.5198929, lng: 70.4701146,
+    placeId: "ChIJE8O31YQBWDkRJD89xinRFlY",
+    tips: [
+      { label: "Distance", text: "500m from Uparkot — easy to combine" },
+      { label: "Crowds", text: "Very few visitors — deeply peaceful" },
+      { label: "Timing", text: "Visit before 6 PM — closes promptly" }
+    ],
+    photos: [
+      "assets/images/destinations/junagadh/bp1.jpg",
+      "assets/images/destinations/junagadh/bp2.jpg",
+      "assets/images/destinations/junagadh/bp3.jpg"
+    ]
+  },
+  "girnar": {
+    badge: "Pilgrimage & Nature",
+    title: "Mount Girnar",
+    rating: "4.7 ★",
+    ratingCount: "7,500+ reviews",
+    hours: "Open all day — start at 4–5 AM for sunrise",
+    desc: "Rising to 3,757 feet near Junagadh, Girnar is a sacred mountain of immense importance to Hindus, Jains, and Buddhists alike. Nearly 10,000 stone steps climb past major temples — Neminath at 4,000 steps, Maa Ambe at 5,000 steps, Gorakhsnath at 7,500 steps, and Dattatreya at the summit. A ropeway option takes you to Maa Ambe. The pre-dawn climb to catch the sunrise is the most memorable way to experience it.",
+    lat: 21.5178869, lng: 70.5502916,
+    placeId: "ChIJAx4A09oGWDkRsgKoEp4c9ds",
+    tips: [
+      { label: "Start Time", text: "Begin by 4–5 AM for sunrise at the top" },
+      { label: "Ropeway", text: "Available to Maa Ambe temple (5,000 steps level)" },
+      { label: "Duration", text: "Allow 4–6 hours for the full climb and descent" }
+    ],
+    photos: [
+      "assets/images/destinations/junagadh/gm1.jpg",
+      "assets/images/destinations/junagadh/gm2.jpg",
+      "assets/images/destinations/junagadh/gm3.png"
+    ]
+  },
+  "ancient-layers": {
+    badge: "Why Visit",
+    title: "Ancient Layers of Junagadh",
+    rating: null, ratingCount: null,
+    hours: null,
+    desc: "Few Indian cities carry as many civilisational layers as Junagadh. Ashokan rock edicts from 250 BCE share the hillside with 2,000-year-old Buddhist monk caves, which in turn give way to 11th-century Chudasama stepwells, Nawabi-era mausoleums, and a colonial-period zoo. Walking across the city is a slow journey through time.",
+    lat: 21.5222, lng: 70.4580,
+    placeId: null,
+    tips: [
+      { label: "Don't Miss", text: "Ashokan Rock Edicts near the base of Girnar" },
+      { label: "Sequence", text: "Uparkot → Navghan Kuvo → Buddhist Caves in one morning" },
+      { label: "Guide", text: "A local guide transforms the layered history" }
+    ],
+    photos: [
+      "assets/images/destinations/junagadh/an1.webp",
+      "assets/images/destinations/junagadh/an2.webp",
+      "assets/images/destinations/junagadh/an3.jpg"
+    ]
+  },
+  "wildlife": {
+    badge: "Wildlife",
+    title: "Wildlife Around Junagadh",
+    rating: null, ratingCount: null,
+    hours: null,
+    desc: "Junagadh sits at the gateway to Gir National Park — the world's last wild habitat of the Asiatic lion. The city's Sakkarbaug Zoo runs India's most important Asiatic lion conservation program, and within 65 km, Gir offers jeep and canter safaris through lion country. Book Gir safari permits well in advance during peak season (October–June).",
+    lat: 21.5418, lng: 70.4646,
+    placeId: null,
+    tips: [
+      { label: "Gir Distance", text: "65 km from Junagadh — easy day trip or overnight" },
+      { label: "Permits", text: "Book Gir safari permits online well in advance" },
+      { label: "Best Season", text: "October to June for Gir safaris" }
+    ],
+    photos: [
+      "https://images.unsplash.com/photo-1518882174711-1de40238921b?w=800&q=80",
+      "assets/images/destinations/junagadh/w1.jpg",
+      "assets/images/destinations/junagadh/w2.webp"
+    ]
+  },
+  "less-visited": {
+    badge: "Travel Tip",
+    title: "A Less Visited Gujarat City",
+    rating: null, ratingCount: null,
+    hours: null,
+    desc: "Unlike Ahmedabad or Vadodara, Junagadh has not yet been polished for mass tourism. This means shorter queues, unhurried interactions with locals, and sites that still feel discovered rather than curated. The old bazaar near Mahabat Maqbara, the chai stalls near the fort gates, and the road to Girnar at dawn are genuinely local experiences.",
+    lat: 21.5222, lng: 70.4679,
+    placeId: null,
+    tips: [
+      { label: "Visit Timing", text: "Weekday visits are quieter than weekends" },
+      { label: "Local Food", text: "Try dabeli and bhungara bateta near the fort" },
+      { label: "Stay", text: "A night here beats Junagadh as a day trip from Rajkot" }
+    ],
+    photos: [
+      "assets/images/destinations/junagadh/lv1.webp",
+      "assets/images/destinations/junagadh/an3.jpg",
+      "assets/images/destinations/junagadh/lv3.webp"
+    ]
+  }
+};
+
+// ── Modal logic ──
+const backdrop = document.getElementById('modalBackdrop');
+const modal    = document.getElementById('modal');
+const closeBtn = document.getElementById('modalClose');
+
+function openModal(placeKey) {
+  const p = PLACES[placeKey];
+  if (!p) return;
+
+  // Photos
+  const photosEl = document.getElementById('modalPhotos');
+  photosEl.innerHTML = p.photos.map((src, i) => `
+    <div class="modal-photo">
+      <img src="${src}" alt="${p.title} photo ${i+1}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'modal-photo-placeholder\'>🏛️</div>'">
+    </div>
+  `).join('');
+
+  // Badge & title
+  document.getElementById('modalBadge').textContent = p.badge;
+  document.getElementById('modalTitle').textContent = p.title;
+
+  // Meta
+  const meta = document.getElementById('modalMeta');
+  meta.innerHTML = '';
+  if (p.rating) meta.innerHTML += `<span>⭐ ${p.rating} (${p.ratingCount})</span>`;
+  if (p.hours)  meta.innerHTML += `<span>🕐 ${p.hours}</span>`;
+
+  // Description
+  document.getElementById('modalDesc').textContent = p.desc;
+
+  // Interactive Map Button
+  const mapBtnContainer = document.getElementById('modalMapBtnContainer');
+  if (p.lat && p.lng) {
+    const url = `map.html?lat=${p.lat}&lng=${p.lng}&name=${encodeURIComponent(p.title)}`;
+    const dirUrl = `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}`;
+    mapBtnContainer.innerHTML = `
+      <div style="display:flex; gap:1rem;">
+        <a href="${url}" target="_blank" style="display:inline-flex; align-items:center; gap:0.5rem; padding:0.6rem 1.2rem; background:var(--terracotta); color:var(--white); border-radius:8px; text-decoration:none; font-size:0.85rem; font-weight:600; transition:opacity 0.2s;" onmouseover="this.style.opacity=0.9" onmouseout="this.style.opacity=1">🗺️ View on Interactive Map</a>
+        <a href="${dirUrl}" target="_blank" style="display:inline-flex; align-items:center; gap:0.5rem; padding:0.6rem 1.2rem; background:var(--white); color:var(--terracotta); border:2px solid var(--terracotta); border-radius:8px; text-decoration:none; font-size:0.85rem; font-weight:700; transition:background 0.2s;" onmouseover="this.style.background='rgba(192,98,47,0.05)'" onmouseout="this.style.background='var(--white)'">📍 Get Directions</a>
+      </div>
+    `;
+  } else {
+    mapBtnContainer.innerHTML = '';
+  }
+
+  // Map
+  const mapIframe = document.getElementById('modalMap');
+  const mapSrc = p.placeId
+    ? `https://www.google.com/maps/embed/v1/place?key=AIzaSyD-9tSrke72PouQMnMX-a7eZSW0jkFMBWY&q=place_id:${p.placeId}&zoom=15`
+    : `https://www.google.com/maps/embed/v1/place?key=AIzaSyD-9tSrke72PouQMnMX-a7eZSW0jkFMBWY&q=${p.lat},${p.lng}&zoom=14`;
+  mapIframe.src = mapSrc;
+
+  // Tips
+  document.getElementById('modalTips').innerHTML = p.tips.map(t =>
+    `<div class="modal-tip"><strong>${t.label}</strong>${t.text}</div>`
+  ).join('');
+
+  backdrop.classList.add('active');
+  document.body.style.overflow = 'hidden';
+  modal.scrollTop = 0;
+}
+
+function closeModal() {
+  backdrop.classList.remove('active');
+  document.body.style.overflow = '';
+  document.getElementById('modalMap').src = '';
+}
+
+// Attach click to all data-place elements
+document.querySelectorAll('[data-place]').forEach(el => {
+  el.addEventListener('click', () => openModal(el.dataset.place));
+});
+
+closeBtn.addEventListener('click', closeModal);
+backdrop.addEventListener('click', e => { if (e.target === backdrop) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>

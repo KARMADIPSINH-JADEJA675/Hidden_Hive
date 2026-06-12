@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Travel Planner | HiddenHive Gujarat</title>
+  <meta name="description" content="Get a personalized Gujarat travel itinerary powered by AI. Tell us your preferences and receive a custom plan across cities, hidden gems, and cultural experiences.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #eef4fa;
+      --surface: rgba(244,248,252,0.85);
+      --text: #132c49;
+      --muted: #526b87;
+      --accent: #ea8914;
+      --accent-soft: #f2b24e;
+      --line: rgba(16,51,88,0.14);
+      --shadow: 0 24px 70px rgba(7,32,60,0.14);
+      --green: #1a6e3e;
+      --green-soft: #d4eddf;
+      --terracotta: #c0622f;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Manrope", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(18,111,184,0.14), transparent 30%),
+        radial-gradient(circle at top right, rgba(234,137,20,0.10), transparent 28%),
+        linear-gradient(180deg, #f2f7fb 0%, #edf4f9 45%, #e8f0f6 100%);
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 5vw;
+      backdrop-filter: blur(18px);
+      background: rgba(242,247,251,0.82);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.6rem; font-weight: 700;
+      letter-spacing: 0.02em; color: var(--text);
+      text-decoration: none;
+    }
+    .brand span { color: var(--accent); }
+    .nav-back {
+      font-size: 0.85rem; font-weight: 600;
+      color: var(--muted); text-decoration: none;
+      display: flex; align-items: center; gap: 0.4rem;
+      transition: color 0.2s;
+    }
+    .nav-back:hover { color: var(--accent); }
+
+    /* ── HERO STRIP ── */
+    .planner-hero {
+      padding: 3.5rem 5vw 2rem;
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 2rem; flex-wrap: wrap;
+    }
+    .planner-hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(234,137,20,0.12);
+      border: 1px solid rgba(234,137,20,0.3);
+      color: var(--accent); border-radius: 99px;
+      padding: 0.3rem 0.9rem; font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .planner-hero-badge::before {
+      content: "✦"; font-size: 0.7rem;
+    }
+    .planner-hero h1 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 700; line-height: 1.1;
+      color: var(--text);
+    }
+    .planner-hero h1 em {
+      font-style: italic; color: var(--accent);
+    }
+    .planner-hero p {
+      margin-top: 1rem; color: var(--muted);
+      font-size: 1rem; max-width: 520px; line-height: 1.7;
+    }
+    .hero-stats {
+      display: flex; gap: 2rem; flex-wrap: wrap;
+    }
+    .hero-stat { text-align: center; }
+    .hero-stat-num {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 2rem; font-weight: 700; color: var(--text);
+      display: block;
+    }
+    .hero-stat-label {
+      font-size: 0.72rem; color: var(--muted);
+      font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+    }
+
+    /* ── LAYOUT ── */
+    .planner-layout {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 2rem;
+      padding: 0 5vw 5rem;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .planner-layout { grid-template-columns: 1fr; }
+    }
+
+    /* ── FORM PANEL ── */
+    .form-panel {
+      background: white;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: sticky;
+      top: 80px;
+    }
+    .form-panel-header {
+      padding: 1.4rem 1.6rem;
+      background: linear-gradient(135deg, var(--text) 0%, #1e4a7a 100%);
+      color: white;
+    }
+    .form-panel-header h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.3rem; font-weight: 700;
+    }
+    .form-panel-header p {
+      font-size: 0.8rem; opacity: 0.7; margin-top: 0.3rem;
+    }
+    .form-body { padding: 1.4rem 1.6rem; display: flex; flex-direction: column; gap: 1.1rem; }
+
+    .field-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .field-label {
+      font-size: 0.75rem; font-weight: 700;
+      color: var(--muted); letter-spacing: 0.05em; text-transform: uppercase;
+    }
+    .field-label span { color: var(--accent); }
+
+    select, input[type="text"], input[type="number"], textarea {
+      width: 100%; padding: 0.7rem 0.9rem;
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      font-family: "Manrope", sans-serif;
+      font-size: 0.88rem; color: var(--text);
+      background: #fafcff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+      appearance: none;
+    }
+    select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23526b87' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 2.2rem; }
+    select:focus, input:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(234,137,20,0.12);
+    }
+    textarea { resize: vertical; min-height: 80px; }
+
+    /* Chips */
+    .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .chip {
+      padding: 0.35rem 0.8rem;
+      border: 1.5px solid var(--line);
+      border-radius: 99px; font-size: 0.78rem; font-weight: 600;
+      cursor: pointer; transition: all 0.2s;
+      color: var(--muted); background: #fafcff;
+      user-select: none;
+    }
+    .chip.selected {
+      background: var(--accent); border-color: var(--accent);
+      color: white;
+    }
+    .chip:hover:not(.selected) {
+      border-color: var(--accent-soft); color: var(--text);
+    }
+
+    /* Slider */
+    .slider-row { display: flex; align-items: center; gap: 1rem; }
+    input[type="range"] {
+      flex: 1; -webkit-appearance: none; height: 4px;
+      background: linear-gradient(to right, var(--accent) 0%, var(--accent) var(--val, 40%), var(--line) var(--val, 40%));
+      border: none; border-radius: 2px; padding: 0;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; width: 18px; height: 18px;
+      border-radius: 50%; background: white;
+      border: 2.5px solid var(--accent); cursor: pointer;
+      box-shadow: 0 2px 8px rgba(234,137,20,0.3);
+    }
+    .slider-val {
+      font-weight: 700; font-size: 1rem;
+      color: var(--accent); min-width: 2.2rem; text-align: right;
+    }
+
+    .generate-btn {
+      display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+      width: 100%; padding: 0.9rem;
+      background: linear-gradient(135deg, var(--accent) 0%, #d4760a 100%);
+      color: white; border: none; border-radius: 12px;
+      font-family: "Manrope", sans-serif;
+      font-size: 0.95rem; font-weight: 700;
+      cursor: pointer; transition: all 0.25s;
+      margin-top: 0.4rem; letter-spacing: 0.02em;
+    }
+    .generate-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 30px rgba(234,137,20,0.35); }
+    .generate-btn:active { transform: translateY(0); }
+    .generate-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .generate-btn .btn-icon { font-size: 1.1rem; }
+
+    /* ── OUTPUT PANEL ── */
+    .output-panel { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    /* Empty state */
+    .empty-state {
+      background: white; border-radius: 20px;
+      padding: 3.5rem 2rem; text-align: center;
+      box-shadow: 0 4px 24px rgba(7,32,60,0.06);
+    }
+    .empty-icon { font-size: 3rem; margin-bottom: 1rem; }
+    .empty-state h3 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.6rem; font-weight: 700; color: var(--text);
+    }
+    .empty-state p { color: var(--muted); margin-top: 0.6rem; font-size: 0.9rem; line-height: 1.7; }
+
+    /* Loading */
+    .loading-state {
+      background: white; border-radius: 20px;
+      padding: 3rem 2rem; text-align: center;
+      box-shadow: 0 4px 24px rgba(7,32,60,0.06);
+      display: none;
+    }
+    .loading-state.active { display: block; }
+    .loading-spinner {
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 3px solid var(--line);
+      border-top-color: var(--accent);
+      animation: spin 0.9s linear infinite;
+      margin: 0 auto 1.2rem;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-state h3 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.5rem; color: var(--text);
+    }
+    .loading-state p { color: var(--muted); font-size: 0.85rem; margin-top: 0.4rem; }
+    .loading-dots::after {
+      content: ".";
+      animation: dots 1.5s steps(3, end) infinite;
+    }
+    @keyframes dots { 0% { content: "."; } 33% { content: ".."; } 66% { content: "..."; } }
+
+    /* Result cards */
+    .result-header {
+      background: white; border-radius: 20px;
+      padding: 1.8rem 2rem;
+      box-shadow: 0 4px 24px rgba(7,32,60,0.06);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; flex-wrap: wrap;
+    }
+    .result-header h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.6rem; font-weight: 700;
+    }
+    .result-meta { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .result-tag {
+      background: rgba(234,137,20,0.1);
+      border: 1px solid rgba(234,137,20,0.25);
+      color: var(--accent); padding: 0.25rem 0.75rem;
+      border-radius: 99px; font-size: 0.75rem; font-weight: 700;
+    }
+    .regenerate-btn {
+      padding: 0.5rem 1.1rem;
+      background: white; border: 1.5px solid var(--line);
+      border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+      color: var(--muted); cursor: pointer; transition: all 0.2s;
+    }
+    .regenerate-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .day-card {
+      background: white; border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(7,32,60,0.06);
+      animation: slideUp 0.4s ease both;
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .day-card-header {
+      padding: 1.2rem 1.8rem;
+      background: linear-gradient(135deg, #1a3a5c 0%, #1e4a7a 100%);
+      color: white; display: flex; align-items: center; gap: 1rem;
+    }
+    .day-number {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 2.2rem; font-weight: 700;
+      opacity: 0.35; line-height: 1;
+    }
+    .day-header-text {}
+    .day-header-text h3 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.25rem; font-weight: 700;
+    }
+    .day-header-text p { font-size: 0.78rem; opacity: 0.65; margin-top: 0.15rem; }
+    .day-card-body { padding: 1.5rem 1.8rem; }
+
+    .activity {
+      display: flex; gap: 1rem; padding: 0.9rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .activity:last-child { border-bottom: none; }
+    .activity-time {
+      font-size: 0.72rem; font-weight: 700;
+      color: var(--accent); text-transform: uppercase;
+      letter-spacing: 0.04em; white-space: nowrap;
+      min-width: 60px; padding-top: 0.15rem;
+    }
+    .activity-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--accent-soft); margin-top: 5px; flex-shrink: 0;
+    }
+    .activity-content h4 {
+      font-weight: 700; font-size: 0.92rem; color: var(--text);
+    }
+    .activity-content p {
+      font-size: 0.82rem; color: var(--muted); margin-top: 0.2rem; line-height: 1.55;
+    }
+    .activity-tag {
+      display: inline-block; font-size: 0.68rem; font-weight: 700;
+      padding: 0.15rem 0.55rem; border-radius: 4px; margin-top: 0.4rem;
+      text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .tag-heritage { background: rgba(192,98,47,0.12); color: #c0622f; }
+    .tag-nature { background: rgba(26,110,62,0.12); color: #1a6e3e; }
+    .tag-food { background: rgba(234,137,20,0.12); color: #d47b08; }
+    .tag-hidden { background: rgba(82,107,135,0.12); color: var(--muted); }
+    .tag-adventure { background: rgba(20,80,180,0.1); color: #1450b4; }
+
+    /* Tips card */
+    .tips-card {
+      background: linear-gradient(135deg, #fff8ef 0%, #fef4e8 100%);
+      border: 1px solid rgba(234,137,20,0.2);
+      border-radius: 20px; padding: 1.6rem 1.8rem;
+      box-shadow: 0 4px 24px rgba(7,32,60,0.04);
+    }
+    .tips-card h3 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.2rem; font-weight: 700; margin-bottom: 1rem;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .tips-list { display: flex; flex-direction: column; gap: 0.6rem; }
+    .tip-item {
+      display: flex; gap: 0.7rem; align-items: flex-start;
+      font-size: 0.85rem; color: var(--muted); line-height: 1.55;
+    }
+    .tip-icon { font-size: 1rem; flex-shrink: 0; }
+
+    /* Budget card */
+    .budget-card {
+      background: white; border-radius: 20px;
+      padding: 1.6rem 1.8rem;
+      box-shadow: 0 4px 24px rgba(7,32,60,0.06);
+    }
+    .budget-card h3 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.2rem; font-weight: 700; margin-bottom: 1rem;
+    }
+    .budget-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    .budget-table td { padding: 0.55rem 0; border-bottom: 1px solid var(--line); }
+    .budget-table td:last-child { text-align: right; font-weight: 700; color: var(--text); }
+    .budget-table tr:last-child td { border-bottom: none; font-weight: 700; font-size: 0.92rem; }
+    .budget-table tr:last-child td:last-child { color: var(--accent); font-size: 1rem; }
+
+    /* Error */
+    .error-state {
+      background: #fff0f0; border: 1px solid rgba(200,50,50,0.2);
+      border-radius: 16px; padding: 1.5rem; text-align: center;
+      display: none;
+    }
+    .error-state.active { display: block; }
+    .error-state p { color: #c03030; font-size: 0.9rem; }
+
+    /* Saved plans */
+    .saved-section {
+      padding: 0 5vw 4rem;
+    }
+    .saved-section h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.5rem; font-weight: 700;
+      margin-bottom: 1.2rem; color: var(--text);
+    }
+    .saved-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+    .saved-card {
+      background: white; border-radius: 14px;
+      padding: 1.2rem; cursor: pointer;
+      box-shadow: 0 2px 12px rgba(7,32,60,0.06);
+      transition: all 0.2s; border: 1.5px solid transparent;
+    }
+    .saved-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .saved-card h4 { font-weight: 700; font-size: 0.92rem; margin-bottom: 0.4rem; }
+    .saved-card p { font-size: 0.78rem; color: var(--muted); }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px; }
+
+    /* Footer */
+    .site-footer {
+      text-align: center; padding: 2rem;
+      font-size: 0.8rem; color: var(--muted);
+      border-top: 1px solid var(--line);
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <a href="index.html" class="brand">Hidden<span>Hive</span></a>
+  <a href="index.html" class="nav-back">← Back to Gujarat</a>
+</header>
+
+<section class="planner-hero">
+  <div>
+    <div class="planner-hero-badge">AI-Powered Feature</div>
+    <h1>Your <em>Perfect</em> Gujarat<br>Itinerary, Generated</h1>
+    <p>Tell us your travel style, time, and interests — our AI crafts a day-by-day Gujarat plan covering iconic landmarks, hidden gems, local food, and cultural stops.</p>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <span class="hero-stat-num">6+</span>
+      <span class="hero-stat-label">Cities</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">50+</span>
+      <span class="hero-stat-label">Destinations</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">∞</span>
+      <span class="hero-stat-label">Itineraries</span>
+    </div>
+  </div>
+</section>
+
+<div class="planner-layout">
+
+  <!-- ── FORM ── -->
+  <aside>
+    <div class="form-panel">
+      <div class="form-panel-header">
+        <h2>Plan Your Trip</h2>
+        <p>Fill in your preferences below</p>
+      </div>
+      <div class="form-body">
+
+        <div class="field-group">
+          <label class="field-label" for="duration">Trip Duration <span>*</span></label>
+          <div class="slider-row">
+            <input type="range" id="duration" min="2" max="14" value="5"
+              oninput="updateSlider(this, 'duration-val')"
+              style="--val: 23%">
+            <span class="slider-val" id="duration-val">5</span>
+          </div>
+          <span style="font-size:0.72rem;color:var(--muted);">days</span>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="travelers">Travelers <span>*</span></label>
+          <select id="travelers">
+            <option value="solo">Solo traveller</option>
+            <option value="couple" selected>Couple</option>
+            <option value="family">Family (with kids)</option>
+            <option value="group">Friend group</option>
+            <option value="senior">Senior travellers</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="budget">Budget Level <span>*</span></label>
+          <select id="budget">
+            <option value="budget">Budget (₹1,000–2,000/day)</option>
+            <option value="mid" selected>Mid-range (₹2,000–5,000/day)</option>
+            <option value="comfort">Comfort (₹5,000–10,000/day)</option>
+            <option value="luxury">Luxury (₹10,000+/day)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Starting City <span>*</span></label>
+          <select id="start-city">
+            <option value="Ahmedabad">Ahmedabad</option>
+            <option value="Surat">Surat</option>
+            <option value="Rajkot" selected>Rajkot</option>
+            <option value="Vadodara">Vadodara</option>
+            <option value="Bhuj">Bhuj</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Interests <span>*</span></label>
+          <div class="chips" id="interests">
+            <div class="chip selected" data-val="Heritage & Architecture">Heritage</div>
+            <div class="chip" data-val="Nature & Wildlife">Nature</div>
+            <div class="chip selected" data-val="Local Food & Cuisine">Food</div>
+            <div class="chip" data-val="Adventure & Trekking">Adventure</div>
+            <div class="chip selected" data-val="Hidden Gems">Hidden Gems</div>
+            <div class="chip" data-val="Spiritual & Temples">Spiritual</div>
+            <div class="chip" data-val="Arts & Crafts">Arts & Crafts</div>
+            <div class="chip" data-val="Photography Spots">Photography</div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="pace">Travel Pace</label>
+          <select id="pace">
+            <option value="relaxed">Relaxed — fewer places, more depth</option>
+            <option value="balanced" selected>Balanced — mix of activity and rest</option>
+            <option value="packed">Packed — maximise every day</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="special">Special Requests</label>
+          <textarea id="special" placeholder="e.g. We have a 6-year-old, avoid spicy food, love sunrise views…"></textarea>
+        </div>
+
+        <button class="generate-btn" id="generate-btn" onclick="generateItinerary()">
+          <span class="btn-icon">✦</span>
+          Generate My Itinerary
+        </button>
+
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── OUTPUT ── -->
+  <div class="output-panel" id="output-panel">
+
+    <div class="empty-state" id="empty-state">
+      <div class="empty-icon">🗺️</div>
+      <h3>Your itinerary will appear here</h3>
+      <p>Fill in the form on the left and hit <strong>Generate My Itinerary</strong> to receive a personalised day-by-day Gujarat travel plan powered by AI.</p>
+    </div>
+
+    <div class="loading-state" id="loading-state">
+      <div class="loading-spinner"></div>
+      <h3>Crafting your itinerary<span class="loading-dots"></span></h3>
+      <p>Our AI is exploring Gujarat for you</p>
+    </div>
+
+    <div class="error-state" id="error-state">
+      <p id="error-msg">Something went wrong. Please try again.</p>
+    </div>
+
+    <div id="result-content" style="display:none; display:flex; flex-direction:column; gap:1.5rem;"></div>
+  </div>
+
+</div>
+
+<footer class="site-footer">
+  <p>HiddenHive &mdash; Gujarat Travel Guide &nbsp;·&nbsp; AI Planner powered by Claude</p>
+</footer>
+
+<script>
+  // ── Slider ──
+  function updateSlider(el, valId) {
+    const pct = ((el.value - el.min) / (el.max - el.min)) * 100;
+    el.style.setProperty("--val", pct + "%");
+    document.getElementById(valId).textContent = el.value;
+  }
+
+  // ── Chips ──
+  document.querySelectorAll(".chip").forEach(chip => {
+    chip.addEventListener("click", () => chip.classList.toggle("selected"));
+  });
+
+  // ── Generate ──
+  async function generateItinerary() {
+    const btn = document.getElementById("generate-btn");
+    const emptyState = document.getElementById("empty-state");
+    const loadingState = document.getElementById("loading-state");
+    const errorState = document.getElementById("error-state");
+    const resultContent = document.getElementById("result-content");
+
+    // Gather inputs
+    const apiKey = "AIzaSyC2a2KfS1ez9tVANQ1SNUX0aJvB08_r2OU";
+
+    const duration = document.getElementById("duration").value;
+    const travelers = document.getElementById("travelers").value;
+    const budget = document.getElementById("budget").value;
+    const startCity = document.getElementById("start-city").value;
+    const pace = document.getElementById("pace").value;
+    const special = document.getElementById("special").value;
+    const interests = Array.from(document.querySelectorAll(".chip.selected"))
+      .map(c => c.dataset.val);
+
+    if (interests.length === 0) {
+      alert("Please select at least one interest.");
+      return;
+    }
+
+    // UI: loading
+    btn.disabled = true;
+    emptyState.style.display = "none";
+    loadingState.classList.add("active");
+    errorState.classList.remove("active");
+    resultContent.style.display = "none";
+    resultContent.innerHTML = "";
+
+    const budgetLabels = {
+      budget: "Budget (₹1,000–2,000/day)",
+      mid: "Mid-range (₹2,000–5,000/day)",
+      comfort: "Comfort (₹5,000–10,000/day)",
+      luxury: "Luxury (₹10,000+/day)"
+    };
+    const travelerLabels = {
+      solo: "Solo traveller", couple: "Couple",
+      family: "Family with kids", group: "Friend group", senior: "Senior travellers"
+    };
+
+    const prompt = `You are an expert Gujarat travel planner with deep knowledge of popular and hidden destinations across Gujarat, India. Create a detailed ${duration}-day travel itinerary.
+
+Trip details:
+- Travellers: ${travelerLabels[travelers]}
+- Starting city: ${startCity}
+- Budget: ${budgetLabels[budget]}
+- Pace: ${pace}
+- Interests: ${interests.join(", ")}
+- Special requests: ${special || "None"}
+
+Known Gujarat destinations to draw from: Ahmedabad (Sabarmati Ashram, Adalaj Stepwell, Manek Chowk, Kankaria Lake), Surat (Dutch Garden, Dumas Beach, Chintamani Jain Temple), Vadodara (Laxmi Vilas Palace, Sayaji Baug), Bhuj (Aina Mahal, Rann of Kutch, Nirona village), Junagadh (Uparkot Fort, Girnar, Gir National Park), Rajkot (Watson Museum, Kaba Gandhi No Delo), Dwarka (Dwarkadhish Temple), Somnath, Statue of Unity/Kevadia, Modhera Sun Temple, and many hidden gems.
+
+Respond ONLY with valid JSON in this exact structure (no markdown, no backticks):
+{
+  "title": "Trip title",
+  "tagline": "One evocative sentence",
+  "highlights": ["highlight 1", "highlight 2", "highlight 3"],
+  "days": [
+    {
+      "day": 1,
+      "theme": "Day theme name",
+      "location": "City/Region",
+      "activities": [
+        {
+          "time": "Morning",
+          "name": "Activity name",
+          "description": "2-sentence description with insider tips",
+          "type": "heritage|nature|food|hidden|adventure"
+        }
+      ]
+    }
+  ],
+  "tips": [
+    { "icon": "🌡️", "text": "Practical tip" }
+  ],
+  "budget_breakdown": [
+    { "category": "Accommodation", "amount": "₹X,XXX" },
+    { "category": "Transport", "amount": "₹X,XXX" },
+    { "category": "Food", "amount": "₹X,XXX" },
+    { "category": "Attractions", "amount": "₹X,XXX" },
+    { "category": "Total Estimated", "amount": "₹XX,XXX" }
+  ]
+}`;
+
+    try {
+      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{
+            parts: [{ text: prompt }]
+          }]
+        })
+      });
+
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error?.message || "Failed to fetch from Gemini API");
+      }
+
+      const raw = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
+
+      // Strip potential markdown fences
+      let clean = raw.replace(/```(?:json)?/gi, "").replace(/```/g, "").trim();
+      const firstBrace = clean.indexOf('{');
+      const lastBrace = clean.lastIndexOf('}');
+      if (firstBrace !== -1 && lastBrace !== -1) {
+        clean = clean.substring(firstBrace, lastBrace + 1);
+      }
+      const plan = JSON.parse(clean);
+
+      renderItinerary(plan, duration, travelers, budget, startCity, interests);
+
+    } catch (err) {
+      console.error(err);
+      loadingState.classList.remove("active");
+      errorState.classList.add("active");
+      document.getElementById("error-msg").textContent =
+        "Error: " + err.message;
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  function renderItinerary(plan, duration, travelers, budget, startCity, interests) {
+    const loadingState = document.getElementById("loading-state");
+    const resultContent = document.getElementById("result-content");
+
+    loadingState.classList.remove("active");
+    resultContent.style.display = "flex";
+    resultContent.style.flexDirection = "column";
+    resultContent.style.gap = "1.5rem";
+
+    // Header
+    const header = document.createElement("div");
+    header.className = "result-header";
+    header.innerHTML = `
+      <div>
+        <h2>${plan.title}</h2>
+        <p style="color:var(--muted);font-size:0.88rem;margin-top:0.3rem;">${plan.tagline || ""}</p>
+        <div class="result-meta" style="margin-top:0.8rem;">
+          <span class="result-tag">📅 ${duration} days</span>
+          <span class="result-tag">📍 From ${startCity}</span>
+          ${interests.slice(0,2).map(i => `<span class="result-tag">${i}</span>`).join("")}
+        </div>
+      </div>
+      <button class="regenerate-btn" onclick="generateItinerary()">↻ Regenerate</button>
+    `;
+    resultContent.appendChild(header);
+
+    // Highlights
+    if (plan.highlights?.length) {
+      const hl = document.createElement("div");
+      hl.style.cssText = "background:white;border-radius:16px;padding:1.4rem 1.8rem;box-shadow:0 4px 24px rgba(7,32,60,0.06);";
+      hl.innerHTML = `
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;margin-bottom:1rem;">✦ Trip Highlights</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
+          ${plan.highlights.map(h => `<span style="background:rgba(234,137,20,0.08);border:1px solid rgba(234,137,20,0.2);color:var(--text);padding:0.35rem 0.9rem;border-radius:8px;font-size:0.83rem;font-weight:600;">${h}</span>`).join("")}
+        </div>`;
+      resultContent.appendChild(hl);
+    }
+
+    // Day cards
+    const tagClasses = { heritage:"tag-heritage", nature:"tag-nature", food:"tag-food", hidden:"tag-hidden", adventure:"tag-adventure" };
+
+    (plan.days || []).forEach((day, i) => {
+      const card = document.createElement("div");
+      card.className = "day-card";
+      card.style.animationDelay = `${i * 0.07}s`;
+      card.innerHTML = `
+        <div class="day-card-header">
+          <div class="day-number">0${day.day}</div>
+          <div class="day-header-text">
+            <h3>${day.theme || "Day " + day.day}</h3>
+            <p>📍 ${day.location || ""}</p>
+          </div>
+        </div>
+        <div class="day-card-body">
+          ${(day.activities || []).map(act => `
+            <div class="activity">
+              <div class="activity-time">${act.time}</div>
+              <div class="activity-dot"></div>
+              <div class="activity-content">
+                <h4>${act.name}</h4>
+                <p>${act.description}</p>
+                <span class="activity-tag ${tagClasses[act.type] || "tag-hidden"}">${act.type || "explore"}</span>
+              </div>
+            </div>
+          `).join("")}
+        </div>`;
+      resultContent.appendChild(card);
+    });
+
+    // Tips
+    if (plan.tips?.length) {
+      const tips = document.createElement("div");
+      tips.className = "tips-card";
+      tips.innerHTML = `
+        <h3>💡 Insider Travel Tips</h3>
+        <div class="tips-list">
+          ${plan.tips.map(t => `
+            <div class="tip-item">
+              <span class="tip-icon">${t.icon || "•"}</span>
+              <span>${t.text}</span>
+            </div>`).join("")}
+        </div>`;
+      resultContent.appendChild(tips);
+    }
+
+    // Budget
+    if (plan.budget_breakdown?.length) {
+      const budget = document.createElement("div");
+      budget.className = "budget-card";
+      budget.innerHTML = `
+        <h3>💰 Estimated Budget Breakdown</h3>
+        <table class="budget-table">
+          ${plan.budget_breakdown.map(b => `
+            <tr><td>${b.category}</td><td>${b.amount}</td></tr>`).join("")}
+        </table>`;
+      resultContent.appendChild(budget);
+    }
+
+    // Scroll to result
+    resultContent.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+</script>
+</body>
+</html>
